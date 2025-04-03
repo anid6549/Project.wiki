@@ -33,17 +33,25 @@ Sample used for the project analysis will be water samples from different sites 
 
 ### **_Steps & software_**
 
-* Data Acquisition: download raw sequencing data. 
+1. Data Acquisition
+   * First step is to download the raw sequencing data. 
 
-* Preprocessing: perform read quality control and trimming (FastQC and Trimmomatic).
+2. Preprocessing
+   * Quality control: raw sequencing reads will be assessed using FastQC
+   * Read Trimming: low-quality bases and adapter sequences will be removed using Trimmomatic.
 
-* Metagenome Assembly: assembly of reads into contigs (Megahit).
+3. Metagenome Assembly
+   * Assembly of reads into longer contiguous sequences (contigs) using Megahit.
+   * The assembly aims to reconstruct microbial genomes from metagenomic data.
 
-* Binning: cluster contigs into genome bins (Metabat).
+4. Binning
+   * Genome binning is performed in order to group contigs into individual microbial genomes using Metabat.
 
-* Quality Assessment: evaluation of genome completeness (CheckM).
+5. Quality Assessment
+   * CheckM will be used to assess genome completeness and contamination.
 
-* Interpretation & Validation: comparing findings with the results of the existing article.
+6. Interpretation & Validation
+   * Performed to compare findings with the results of the existing article.
 
 GitHub will be used for version control, analyses and documentation. In addition, Uppmax will be used for high-performance computation for data processing.
 
