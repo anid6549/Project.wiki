@@ -50,7 +50,13 @@ Sample used for the project analysis will be water samples from different sites 
 5. Quality Assessment
    * CheckM will be used to assess genome completeness and contamination.
 
-6. Interpretation & Validation
+6. Taxonomic Classification??
+   * Assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk, Kraken2).
+
+7. Functional Analysis??
+   * Gene annotation to determine metabolic pathways (Prokka, EggNOG, KEGG Mapper).
+
+8. Interpretation & Validation
    * Performed to compare findings with the results of the existing article.
 
 GitHub will be used for version control, analyses and documentation. In addition, Uppmax will be used for high-performance computation for data processing.
