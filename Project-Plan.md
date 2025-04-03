@@ -20,11 +20,13 @@ Sample used for the project analysis will be water samples from different sites 
 * Environmental data (including oxygen levels, temperature and nutrient concentration).
 
 
-In more detail:
+**_In more detail:_**
 * Raw sequencing data (FASTQ format)
 * Assembled contigs (FASTA format)
 * Annotation files with taxonomic and functional information.
 
+
+***
 
 
 ### **Methods & Workflow**
@@ -50,6 +52,12 @@ In more detail:
 GitHub will be used for version control, analyses and documentation. In addition, Uppmax will be used for high-performance computation for data processing.
 
 
+**_Input/Output Data_**
+
+
+***
+
+
 
 ### **Milestones & Timeline**
 
@@ -58,6 +66,8 @@ GitHub will be used for version control, analyses and documentation. In addition
 * Metagenome assembly and binning are very computationally intensive, therefore these will run over weekends or overnight.
 * Data storage and memory usage will be checked regularly to avoid crashes.
 
+
+***
 
 
 ### **Data Management Plan**
@@ -71,6 +81,8 @@ Critical files will be backed up regularly.
 _**Version control**_
 GitHub will be used to track scripts, analyses and documentation.
 
+
+***
 
 
 ### **Metadata**
