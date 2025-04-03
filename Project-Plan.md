@@ -1,21 +1,21 @@
-Project plan for Genome Analysis
+# Project plan for Genome Analysis
 
-**Objective**
+### **Objective**
 The aim with the project is to study the analysis of microbial genomes using metagenomic sequencing data collected from hypoxic zones, commonly known as “dead zones”, in the Gulf of Mexico. The primary objective is to examine microbial diversity, genome structures and key metabolic functions, with a special focus on nitrogen and sulfur cycling.
 
 
-**Goals**
+### **Goals**
 * To regenerate microbial genomes from metagenomic sequencing data.
 * To perform a comparison of microbial community composition between different oxygen conditions.
 * To execute a classification of microbial taxa as well as their functional roles in nutrient cycling.
 * To investigate metabolic pathways that may be interesting for hypoxic adaptation. 
 
 
-**Type of sample**
+### **Type of sample**
 Sample used for the project analysis will be water samples from different sites in the Gulf of Mexico. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation.
 
 
-**Type of data**
+### **Type of data**
 * Whole metagenomic sequencing data (short-read and long-read sequencing).
 * Environmental data (including oxygen levels, temperature and nutrient concentration).
 
@@ -27,7 +27,7 @@ In more detail:
 
 
 
-**Methods & Workflow**
+### **Methods & Workflow**
 
 **_Steps & software_**
 
@@ -51,8 +51,7 @@ GitHub will be used for version control, analyses and documentation. In addition
 
 
 
-**Milestones & Timeline**
-
+### **Milestones & Timeline**
 
 
 **_Plan for long running times_**
@@ -61,7 +60,7 @@ GitHub will be used for version control, analyses and documentation. In addition
 
 
 
-**Data Management Plan**
+### **Data Management Plan**
 
 **_Storage_**
 Raw data and files are going to be stored on Uppmax with a solid directory organization.
@@ -74,7 +73,7 @@ GitHub will be used to track scripts, analyses and documentation.
 
 
 
-**Metadata**
+### **Metadata**
 The metadata required for this project will be the following: sample collection location, read length, oxygen concentration, sequence platform and temperature. Moreover, the purpose of metadata is to utilize for comparison of samples and evaluation of microbial adaptations.
 
 
