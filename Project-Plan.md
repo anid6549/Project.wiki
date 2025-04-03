@@ -10,17 +10,67 @@ The aim with the project is to study the analysis of microbial genomes using met
 * To execute a classification of microbial taxa as well as their functional roles in nutrient cycling.
 * To investigate metabolic pathways that may be interesting for hypoxic adaptation. 
 
+
 **Type of sample**
 Sample used for the project analysis will be water samples from different sites in the Gulf of Mexico. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation.
+
 
 **Type of data**
 * Whole metagenomic sequencing data (short-read and long-read sequencing).
 * Environmental data (including oxygen levels, temperature and nutrient concentration).
+
 
 In more detail:
 * Raw sequencing data (FASTQ format)
 * Assembled contigs (FASTA format)
 * Annotation files with taxonomic and functional information.
 
-Methods & Workflow
+
+**Methods & Workflow**
+
+**_Steps & software_**
+
+* Data Acquisition: download raw sequencing data. 
+
+* Preprocessing: perform read quality control and trimming (FastQC and Trimmomatic).
+
+* Metagenome Assembly: assembly of reads into contigs (SPAdes, Megahit).
+
+* Binning: cluster contigs into genome bins (Metabat, CONCOCT, MaxBin).
+
+* Quality Assessment: evaluation of genome completeness (CheckM).
+
+* Taxonomic Classification: assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk, Kraken2).
+
+* Functional Analysis: determine metabolic pathways (Prokka, EggNOG, KEGG Mapper).
+
+* Interpretation & Validation: comparing findings with the results of the existing article.
+
+GitHub will be used for version control, analyses and documentation. In addition, Uppmax will be used for high-performance computation for data processing.
+
+
+**Milestones & Timeline**
+
+
+
+**_Plan for long running times_**
+* Metagenome assembly and binning are very computationally intensive, therefore these will run over weekends or overnight.
+* Data storage and memory usage will be checked regularly to avoid crashes.
+
+
+**Data Management Plan**
+
+**_Storage_**
+Raw data and files are going to be stored on Uppmax with a solid directory organization.
+
+**_Backup_**
+Critical files will be backed up regularly.
+
+_**Version control**_
+GitHub will be used to track scripts, analyses and documentation.
+
+
+**Metadata**
+The metadata required for this project will be the following: sample collection location, read length, oxygen concentration, sequence platform and temperature. Moreover, the purpose of metadata is to utilize for comparison of samples and evaluation of microbial adaptations.
+
 
