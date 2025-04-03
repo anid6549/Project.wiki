@@ -37,15 +37,11 @@ Sample used for the project analysis will be water samples from different sites 
 
 * Preprocessing: perform read quality control and trimming (FastQC and Trimmomatic).
 
-* Metagenome Assembly: assembly of reads into contigs (SPAdes, Megahit).
+* Metagenome Assembly: assembly of reads into contigs (Megahit).
 
-* Binning: cluster contigs into genome bins (Metabat, CONCOCT, MaxBin).
+* Binning: cluster contigs into genome bins (Metabat).
 
 * Quality Assessment: evaluation of genome completeness (CheckM).
-
-* Taxonomic Classification: assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk, Kraken2).
-
-* Functional Analysis: determine metabolic pathways (Prokka, EggNOG, KEGG Mapper).
 
 * Interpretation & Validation: comparing findings with the results of the existing article.
 
