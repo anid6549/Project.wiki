@@ -38,27 +38,27 @@ Sample used for the project analysis will be water samples from different sites 
    * Quality control: raw sequencing reads will be assessed using FastQC
    * Read Trimming: low-quality bases and adapter sequences will be removed using Trimmomatic.
 
-2. Check Assembly Statistics (QUAST)
-
 2. Metagenome Assembly
    * Assembly of reads into longer contiguous sequences (contigs) using Megahit.
    * The assembly aims to reconstruct microbial genomes from metagenomic data.
 
-3. Binning
+3. Check Assembly Statistics (QUAST)
+
+4. Binning
    * Genome binning is performed in order to group contigs into individual microbial genomes using Metabat.
 
-4. Quality Assessment
+5. Quality Assessment
    * CheckM will be used to assess genome completeness and contamination.
 
-5. Taxonomic Classification
+6. Taxonomic Classification
    * Assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk).
 
-6. Functional Analysis??
+7. Functional Analysis
    * Gene annotation to determine metabolic pathways (Prokka, EggNOG, KEGG Mapper).
 
-7. Expression Analysis (BWA, HTSeq)
+8. Expression Analysis (BWA, HTSeq)
 
-7. Interpretation & Validation
+9. Interpretation & Validation
    * Performed to compare findings with the results of the existing article.
 
 GitHub will be used for version control, analyses and documentation. In addition, Uppmax will be used for high-performance computation for data processing.
