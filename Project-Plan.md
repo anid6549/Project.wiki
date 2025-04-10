@@ -7,17 +7,18 @@ The aim with the project is to study the analysis of microbial genomes using met
 ## **Goals**
 * To regenerate microbial genomes from metagenomic sequencing data.
 * To perform a comparison of microbial community composition between different oxygen conditions.
-* To execute a classification of microbial taxa as well as their functional roles in nutrient cycling.
+* To identify genes mostly associated with either hypoxic or oxic condition.
 * To investigate metabolic pathways that may be interesting for hypoxic adaptation. 
 
+OBS! Specify the sites included (take a look at the metadata) and which is the hypoxic or oxic site (they have names with a letter and a number when you look at the metadata file).
 
 ## **Type of sample**
 Sample used for the project analysis will be water samples from different sites in the Gulf of Mexico. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation.
 
 
 ## **Type of data**
-* Whole metagenomic sequencing data (short-read and long-read sequencing).
-* Environmental data (including oxygen levels, temperature and nutrient concentration).
+* Whole metagenomic sequencing data (short-read from Illumina).
+* Metadata
 
 
 **_In more detail:_**
@@ -33,30 +34,31 @@ Sample used for the project analysis will be water samples from different sites 
 
 ### **_Steps & software_**
 
-1. Data Acquisition
-   * First step is to download the raw sequencing data. 
-
-2. Preprocessing
+1. Preprocessing
    * Quality control: raw sequencing reads will be assessed using FastQC
    * Read Trimming: low-quality bases and adapter sequences will be removed using Trimmomatic.
 
-3. Metagenome Assembly
+2. Check Assembly Statistics (QUAST)
+
+2. Metagenome Assembly
    * Assembly of reads into longer contiguous sequences (contigs) using Megahit.
    * The assembly aims to reconstruct microbial genomes from metagenomic data.
 
-4. Binning
+3. Binning
    * Genome binning is performed in order to group contigs into individual microbial genomes using Metabat.
 
-5. Quality Assessment
+4. Quality Assessment
    * CheckM will be used to assess genome completeness and contamination.
 
-6. Taxonomic Classification??
-   * Assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk, Kraken2).
+5. Taxonomic Classification
+   * Assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk).
 
-7. Functional Analysis??
+6. Functional Analysis??
    * Gene annotation to determine metabolic pathways (Prokka, EggNOG, KEGG Mapper).
 
-8. Interpretation & Validation
+7. Expression Analysis (BWA, HTSeq)
+
+7. Interpretation & Validation
    * Performed to compare findings with the results of the existing article.
 
 GitHub will be used for version control, analyses and documentation. In addition, Uppmax will be used for high-performance computation for data processing.
