@@ -66,6 +66,8 @@ GitHub will be used for version control, analyses and documentation. In addition
 
 ### **_Input/Output Data_**
 
+Table 1: Input vs output data
+
 | Process | Input Data | Output Data | 
 | ------- | ---------- | ----------- | 
 | Quality control (FASTQC) | Raw sequencing reads (FASTQ) | Quality reports
@@ -80,13 +82,25 @@ GitHub will be used for version control, analyses and documentation. In addition
 
 ## **Milestones & Timeline**
 
+Table 2: Time management plan
+
 | Day | Hours | Process | Status | Data Type | Software | Estimated Time|
 | --- | ----- | ------- | ------ | --------- | -------- | ------------- |
-| 1 | 0.5 | Quality control | Pending | Raw sequencing data | FastQC | 1 hour
-| 1 | 1 | Read trimming | Pending | Raw sequencing data | Trimmomatic | 2 hours
-| 2 | 6 | Metagenome assembly | Pending | Trimmed reads | Megahit | 8 hours
-| 3 | 0.5 | Binning | Pending | Contigs | Megabat | 1 hour
-| 3 | 2 | Assembly evaluation | Pending | Genome bins | CheckM | 3 hours
+| 28/3 | 2 | Seminar (compulsory) | Completed | - | - | 2h
+| 1/4 | 4 | GitHub session | Completed | - | GitHub |
+| 3/4 | 4 | Project plan | Completed | - | GitHub |
+| 7/4 | 4 | Extra session | Pending | | |
+| 10/4 | 4 | Metagenome assembly (compulsory) | Pending | Input: Illumina, Output: MAGs | Megahit | 6h
+| 22/4 | 4 | Quality control | Pending | Input: MAGs | QUAST | 1h
+| 25/4 | 4 | Metagenome binning (compulsory) | Pending | Input: MAGs, Output: binned genomes | Metabat | 1h
+| 28/4 | 4 | Bin quality evaluation & annotation | Pending |  | QC: CheckM, Annotation: Prokka | 2h + 1h
+| 2/5 | 4 | RNA trimming & mapping | Pending | Untrimmed RNA | Trimming: Trimmomatic, Mapping: BWA | 2h
+| 9/5 | 4 | RNA mapping (compulsory) | Pending | Trimmed RNA | BWA | 4-6h
+| 14/5 | 4 | Activity analysis | Pending | Input: mapped RNA & binned genomes | HtSeq | 1h
+| 15/5 | 4 | Extra session | Pending |  | |
+| 20/5 | 4 | DE analysis & phylogeny (compulsory) | Pending | MAGs | GTDB-Tk | 1h
+| 23/5 | 4 | Wiki completed | Pending | - | GitHub | 
+| 28/5 | 8 | Project presentation | Pending | - | Powerpoint | 
 
 ### **_Plan for long running times_**
 * Metagenome assembly and binning are very computationally intensive, therefore these will run over weekends or overnight.
