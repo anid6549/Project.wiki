@@ -1,11 +1,19 @@
-
-## Metagenomic assembly
-
-
-## Binning of assembly
+## Reads preprocessing: trimming + quality check (before and after)
 
 
-## Phylogenetic placement of bins
+## Metagenome assembly
 
 
-## RNA expression analysis of assembled genomes
+## Binning
+
+
+## Quality check of assembly & bins
+
+
+## Basic phylogenetic placement of bins (Taxonomic ID)
+
+
+## Functional annotation
+
+
+## Analysis of analysis (expression level) of different bins
