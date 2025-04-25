@@ -1,19 +1,19 @@
-## Reads preprocessing: trimming + quality check (before and after)
+### Reads preprocessing: trimming + quality check (before and after)
 
 
-## Metagenome assembly
+### Metagenome assembly
 
 
-## Binning
+### Binning
 
 
-## Quality check of assembly & bins
+### Quality check of assembly & bins
 
 
-## Basic phylogenetic placement of bins (Taxonomic ID)
+### Basic phylogenetic placement of bins (Taxonomic ID)
 
 
-## Functional annotation
+### Functional annotation
 
 
-## Analysis of analysis (expression level) of different bins
+### Analysis of analysis (expression level) of different bins
