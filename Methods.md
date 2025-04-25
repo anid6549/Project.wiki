@@ -1,11 +1,11 @@
 
-# Metagenomic assembly
+## Metagenomic assembly
 
 
-# Binning of assembly
+## Binning of assembly
 
 
-# Phylogenetic placement of bins
+## Phylogenetic placement of bins
 
 
-# RNA expression analysis of assembled genomes
+## RNA expression analysis of assembled genomes
