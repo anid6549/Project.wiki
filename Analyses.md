@@ -1,5 +1,0 @@
-# Binning
-
-# Metagenomic Assembly
-
-# Phylogenetics
