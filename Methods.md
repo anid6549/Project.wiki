@@ -21,8 +21,8 @@ After performing the binning step, a quality assessment was performed in order t
 ### Functional annotation
 
 
-### Analysis of analysis (expression level) of different bins
-Lastly, 
+### Activity analysis (expression level) of different bins
+Lastly, the final step of the project was to analyse the activity of the different bins using the software HTseq. The aim was to count the number of reads mapped to each specific gene in each bin. Furthermore, the analysis also showed the number of unmapped reads, reads with too low alignment quality and reads that did not overlap to a specific feature (CDS in this case) for example.
 
 TO INCLUDE IN THE REPORT:
 - explain why you did each step
