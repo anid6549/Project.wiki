@@ -3,7 +3,7 @@
 ## **Objective**
 This project is based on the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et. al., (2017). The objective of this project is to gain practical experience and knowledge of various bioinformatics methods, including data preprocessing, metagenome assembly, quality control, read trimming and phylogenetic analysis. Additionally, the project aims to provide insight into the structure of bioinformatic pipeline through re-analysis and re-evaluation of biological findings from the referenced study. 
 
-The aim of the study was to analyse microbial genomes using metagenomic sequencing data obtained from hypoxic regions, commonly referred to as “dead zones”, in the Gulf of Mexico. In addition, the primary goal was to examine microbial diversity, genome structures and key metabolic functions, with a special focus on nitrogen and sulfur cycling. 
+The aim of the study stated above was to analyse microbial genomes using metagenomic sequencing data obtained from hypoxic regions, commonly referred to as “dead zones”, in the Northern Gulf of Mexico. In addition, the primary goal was to examine microbial diversity, genome structures and key metabolic functions, with a special focus on nitrogen and sulfur cycling. 
 
 
 ## **Goals**
@@ -15,7 +15,7 @@ The aim of the study was to analyse microbial genomes using metagenomic sequenci
 OBS! Specify the sites included (take a look at the metadata) and which is the hypoxic or oxic site (they have names with a letter and a number when you look at the metadata file).
 
 ## **Type of sample**
-The samples in the study, used for the project analysis, is water samples collected from six different sites in the Gulf of Mexico (Trash et. al, 2017). In this project however, not all data will be used for re-analysis. Specifically, this project solely focuses on the stations D1 and D3, while the original dataset consisted of xx.  Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. In addition, the
+The samples in the study, used for the project analysis, is water samples collected from six different sites in the Gulf of Mexico (Trash et. al, 2017). In this project however, not all data was be used for re-analysis. Specifically, this project solely focuses on the stations D1 and D3, while the original dataset consisted of xx. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. In addition, the
 
 
 ## **Type of data**
@@ -56,7 +56,7 @@ The samples in the study, used for the project analysis, is water samples collec
    * Assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk).
 
 7. Functional Analysis
-   * Gene annotation to determine metabolic pathways (Prokka, EggNOG, KEGG Mapper).
+   * Gene annotation to determine metabolic pathways (Prokka).
 
 8. Expression Analysis (BWA, HTSeq)
 
