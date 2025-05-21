@@ -1,5 +1,7 @@
 ### Reads preprocessing: trimming & quality control 
-1. In this initiating step, a quality control was performed using FastQC. This was done for both the DNA and RNA raw sequencing reads to ensure high quality reads before continuing with further analysis. The FastQC completes a set of analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content.
+1. In this initiating step, a quality control was performed using FastQC. This was done for both the DNA and RNA raw sequencing reads to ensure high quality reads before continuing with further analysis. The FastQC completes a set of analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content. An example of one output from the FastQC can be seen below, illustrating the quality scores against all bases, representing high-quality raw sequencing data.
+
+![Skärmavbild 2025-05-21 kl  16 51 17](https://github.com/user-attachments/assets/24f6167b-0882-4d65-bc03-93867adba7bf)
 
 2. The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. Therefore, the next step was to trim the RNA using Trimmomatic with the goal to remove low-quality bases from the reads to enhance the accuracy of the alignment. 
 
@@ -27,7 +29,9 @@ The next step was to assign genomes to taxonomic units and to identify and class
 In this step, RNA sequencing reads were aligned to the assembled DNA contigs using BWA. The goal was to identify which parts of the assembled genome are being transcribed by mapping the RNA reads back to it. By doing this, it will reveal which genes where expressed and to what extent, which is essential for analyzing gene expression in next step (see below). The result of this mapping step is a set of BAM-files, one for each genome bin, containing the aligned RNA reads.
 
 ### Activity analysis of different bins
-Lastly, the final step of the project was to complete an activity analysis of the different bins using the HTseq. This software uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). Then HTseq counts the number of reads mapped to each specific gene for every bin and the two different sites. The output from this step will be txt-files for each bin, showing the gene-ID and the count number. In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
+Lastly, the final step of the project was to complete an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). Then HTseq counts the number of reads mapped to each specific gene for every bin and the two different sites. 
+
+The output from this step will result in count tables in form of txt-files for each bin, showing the gene-ID and the count number. In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
 
 Moreover, based on this analysis a comparison between the two environmental sites (SRR4342137 and SRR4342139) could be done to investigate their differences.
 
