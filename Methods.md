@@ -1,31 +1,33 @@
-### Reads preprocessing: trimming + quality check (before and after)
-This initiating step of the project aimed to xx. Firstly, a quality control was performed to check the raw sequencing reads of both the DNA and RNA using FastQC. 
+### Reads preprocessing: trimming & quality control 
+1. In this initiating step, a quality control was performed using FastQC. This was done for both the DNA and RNA raw sequencing reads to ensure high quality reads before continuing with further analysis. The FastQC completes a set of analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content.
 
-The next step was to do a read trimming with the goal to get trimmed RNA data. The raw data consisted of untrimmed RNA and trimmed DNA, thus the RNA was trimmed using Trimmomatic. In addition, another quality control was then completed for the RNA after read trimming using FASTQC.
+2. The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. Therefore, the next step was to trim the RNA using Trimmomatic with the goal to remove low-quality bases from the reads to enhance the accuracy of the alignment. 
+
+3. After this, another quality control check was completed for the trimmed RNA raw data using FastQC. Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
 
 ### Metagenome assembly
-This step was performed to assemble DNA reads into longer contiguous sequences, contigs, using Megahit. The goal of this assembly was to reconstruct microbial genomes from metagenomic data" 
+This step was performed to assemble DNA reads into longer contiguous sequences (contigs) using Megahit. The goal of this assembly was to reconstruct microbial genomes from metagenomic data" 
 
 ### Quality control of assembly
-After the metagenome assembly, a quality check was done by using QUAST.
+After the metagenome assembly, a quality check was done by using QUAST. 
 
 ### Binning
-Genome binning was to group the contigs "into individual microbial genomes" by using Metabat.
+From the metagenome assembly we get thousand of contigs (fragmented DNA sequences), but the issue is that these are not assigned to any organism yet. Therefore, the assembled contigs were now grouped into bins, where each bin represents one assumed genome. This was done by using MetaBAT. The outcome of the binning step is the produce of metagenome-assembled genomes (MAGs).
 
 ### Quality control of bins
-After performing the binning step, a quality assessment was performed in order to verify the quality of the bins and the genome completeness as well as contamination.
+After the binning step, a quality assessment was done using CheckM to verify the quality of the bins and the genome completeness as well as contamination for each bin.
 
-### Functional annotation
-Gene annotation was then performed to determine metabolic pathways using Prokka. The output resulted in 
+### Annotation
+Gene annotation was then performed to determine metabolic pathways using Prokka, thus to identify and annotate genes from the assembled genome above. The output resulted in GFF files for each bin, . 
 
 ### Basic phylogenetic placement of bins (Taxonomic ID)
-The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk.
+The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_). 
 
 ### Mapping
-From the functional annotation (described above) using Prokka. of the RNA raw data, the DNA was mapped to the RNA using BWA. The output resulted in BAM-files that could be used for the later.
+In this step, RNA sequencing reads were aligned to the assembled DNA contigs using BWA. The goal was to identify which parts of the assembled genome are being transcribed by mapping the RNA reads back to it. By doing this, it will reveal which genes where expressed and to what extent, which is essential for analyzing gene expression in next step (see below). The result of this mapping step is a set of BAM-files, one for each genome bin, containing the aligned RNA reads.
 
 ### Activity analysis of different bins
-Lastly, the final step of the project was to perform an activity analysis of the different bins using the software HTseq. The aim was to compare. In order to do this, to count the number of reads mapped to each specific gene in each bin and for the two different sites. 
+Lastly, the final step of the project was to complete an activity analysis of the different bins using the HTseq. This software uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). Then HTseq counts the number of reads mapped to each specific gene for every bin and the two different sites. The output from this step will be txt-files for each bin, showing the gene-ID and the count number. In addition, it will also provide information such as "_not_aligned_" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
 
 Furthermore, the analysis also showed the number of unmapped reads, reads with too low alignment quality and reads that did not overlap to a specific feature (CDS in this case) for example. In addition, based on this analysis a comparison between the two environmental sites (SRR4342137 and SRR4342139) could be done to see the differences.
 
