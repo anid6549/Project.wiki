@@ -1,9 +1,9 @@
 # Project plan for Genome Analysis
 
 ## **Objective**
-This project is based on the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et. al., (2017). The objective of this project is to gain practical experience and knowledge of various bioinformatics methods, including data preprocessing, metagenome assembly, quality control, read trimming and phylogenetic analysis. Additionally, the project aims to provide insight into the structure of bioinformatic pipeline through re-analysis and re-evaluation of biological findings from the referenced study. 
+This project is based on the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et. al., (2017). The objective of this bioinformatics project is to gain practical experience and knowledge of various bioinformatics methods such as data preprocessing, metagenome assembly, quality control, read trimming, binning and phylogenetic analysis. Additionally, the project aims to provide insight into the structure of bioinformatic pipeline through re-analysis and re-evaluation of biological findings from the referenced study. 
 
-The aim of the study stated above was to analyse microbial genomes using metagenomic sequencing data obtained from hypoxic regions, commonly referred to as “dead zones”, in the Northern Gulf of Mexico. In addition, the primary goal was to examine microbial diversity, genome structures and key metabolic functions, with a special focus on nitrogen and sulfur cycling. 
+The aim of the study (stated above) was to analyse microbial genomes in marine regions in the Northern Gulf of Mexico. This was done by using metagenomic sequencing data, obtained from "dead zones", areas that have seasonal or persistent low dissolved oxygen (DO) levels (known as hypoxic regions). Hypoxia is defined as DO concentration below 2.0 mg·liter⁻¹ or 62.5 µmol·kg⁻¹. In addition, the goal was to investigate microbial diversity, genome structures and metabolic functions, with a particular focus on nitrogen and sulfur cycling. Lastly, the primary objective of study was to identify genes mostly associated with either hypoxic or oxic condition (more regarding this in the section "Type of sample" below).
 
 
 ## **Goals**
@@ -15,12 +15,16 @@ The aim of the study stated above was to analyse microbial genomes using metagen
 OBS! Specify the sites included (take a look at the metadata) and which is the hypoxic or oxic site (they have names with a letter and a number when you look at the metadata file).
 
 ## **Type of sample**
-The samples in the study, used for the project analysis, is water samples collected from six different sites in the Gulf of Mexico (Trash et. al, 2017). In this project however, not all data was be used for re-analysis. Specifically, this project solely focuses on the stations D1 and D3, while the original dataset consisted of xx. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. In addition, the
+Water samples were collected from six different sites in the Gulf of Mexico (Trash et. al, 2017) between Atchafalaya Bay and Terrebonne Bay. This designated area underwent seasonal hypoxia in 2013 and then the DO concentrations in this region differed from between 2.2 to 132 µmol·kg⁻¹. The site depth ranged from 8 to 30 meters and the hypoxic (≤2 mg·liter⁻¹ or 62.5 µmol·kg⁻¹)were found at D2, D3, E2A and E4. Originally the data set included samples from the bottom waters at the specified stations D1, D2, D3, E2, E2A and E4. However, in this project solely the stations D1 and D3 were selected to utilize for re-analysis. 
+
+Both DNA and RNA were extracted separetely from these samples. The extracted nucleic acids were sequenced using Illumina HiSeq 2000 platform, generating 100 base pair paired-end reads. Separate sequencing of the DNA and RNA generated 100 base pair reads, which are publicly accessible in the NCBI SRA repository. DNA sequences are available under the accession numbers SAMN05791315 (station D1) and SAMN05791317 (station D3), while RNA sequences can be found under SAMN05791321 (station D1) and SAMN05791323 (station D3).
+
+Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project is called "SRR4342129" (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
 
 
 ## **Type of data**
 * Whole metagenomic sequencing data (short-read from Illumina).
-* Metadata
+* Metadata (NCBI)
 
 
 **_In more detail:_**
@@ -34,33 +38,41 @@ The samples in the study, used for the project analysis, is water samples collec
 
 ## **Methods & Workflow**
 
-### **_Steps & software_**
+### **_Pipeline & softwares_**
 
 1. Preprocessing
-   * Quality control: raw sequencing reads will be assessed using FastQC
-   * Read Trimming: low-quality bases and adapter sequences will be removed using Trimmomatic.
+   * Quality control 1: DNA and RNA raw sequencing reads will be assessed using FastQC.
+   * Read Trimming: only for RNA raw data (DNA is already trimmed). Low-quality bases and adapter sequences will be removed using Trimmomatic.
+   * Quality control 2: The trimmed RNA reads will now be quality controlled again with FASTQC.
 
 2. Metagenome Assembly
    * Assembly of reads into longer contiguous sequences (contigs) using Megahit.
    * The assembly aims to reconstruct microbial genomes from metagenomic data.
 
 3. Check Assembly Statistics (QUAST)
+   * After metagenome assembly QUAST is used to confirm assembly quality.
 
 4. Binning
    * Genome binning is performed in order to group contigs into individual microbial genomes using Metabat.
 
 5. Quality Assessment
-   * CheckM will be used to assess genome completeness and contamination.
+   * CheckM will then be used to assess genome completeness and contamination.
 
-6. Taxonomic Classification
-   * Assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk).
-
-7. Functional Analysis
+6. Functional Analysis
    * Gene annotation to determine metabolic pathways (Prokka).
 
-8. Expression Analysis (BWA, HTSeq)
+7. Taxonomic Classification
+   * Assigning genomes to taxonomic units, identify and classify microbial species (GTDB-Tk).
 
-9. Interpretation & Validation
+8. RNA Mapping (BWA)
+   * RNA sequencing reads is aligned to the assembled DNA contigs using BWA.
+   * The output of this step will result in BAM files, to then be used for HTseq.
+
+9. Activity analysis of bins (HTSeq)
+   * The aim is to count the number of reads mapped to each specific gene using HTSeq.
+   * This results in a txt-file for each bin, with the count number and gene-ID. 
+
+10. Interpretation & Validation
    * Performed to compare findings with the results of the existing article.
 
 GitHub will be used for version control, analyses and documentation. In addition, Uppmax will be used for high-performance computation for data processing.
@@ -91,17 +103,17 @@ Table 2: Time management plan
 | 28/3 | 2 | Seminar (compulsory) | Completed | - | - | 2h
 | 1/4 | 4 | GitHub session | Completed | - | GitHub |
 | 3/4 | 4 | Project plan | Completed | - | GitHub |
-| 7/4 | 4 | Extra session | Pending | | |
+| 7/4 | 4 | Extra session | Completed | | |
 | 10/4 | 4 | Metagenome assembly (compulsory) | Pending | Input: Illumina, Output: MAGs | Megahit | 6h
-| 22/4 | 4 | Quality control | Pending | Input: MAGs | QUAST | 1h
-| 25/4 | 4 | Metagenome binning (compulsory) | Pending | Input: MAGs, Output: binned genomes | Metabat | 1h
-| 28/4 | 4 | Bin quality evaluation & annotation | Pending |  | QC: CheckM, Annotation: Prokka | 2h + 1h
-| 2/5 | 4 | RNA trimming & mapping | Pending | Untrimmed RNA | Trimming: Trimmomatic, Mapping: BWA | 2h
-| 9/5 | 4 | RNA mapping (compulsory) | Pending | Trimmed RNA | BWA | 4-6h
-| 14/5 | 4 | Activity analysis | Pending | Input: mapped RNA & binned genomes | HtSeq | 1h
-| 15/5 | 4 | Extra session | Pending |  | |
-| 20/5 | 4 | DE analysis & phylogeny (compulsory) | Pending | MAGs | GTDB-Tk | 1h
-| 23/5 | 4 | Wiki completed | Pending | - | GitHub | 
+| 22/4 | 4 | Quality control | Completed | Input: MAGs | QUAST | 1h
+| 25/4 | 4 | Metagenome binning (compulsory) | Completed | Input: MAGs, Output: binned genomes | Metabat | 1h
+| 28/4 | 4 | Bin quality evaluation & annotation | Completed |  | QC: CheckM, Annotation: Prokka | 2h + 1h
+| 2/5 | 4 | RNA trimming & mapping | Completed | Untrimmed RNA | Trimming: Trimmomatic, Mapping: BWA | 2h
+| 9/5 | 4 | RNA mapping (compulsory) | Completed | Trimmed RNA | BWA | 4-6h
+| 14/5 | 4 | Activity analysis | Completed | Input: mapped RNA & binned genomes | HtSeq | 1h
+| 15/5 | 4 | Extra session | Completed |  | |
+| 20/5 | 4 | DE analysis & phylogeny (compulsory) | Completed | MAGs | GTDB-Tk | 1h
+| 23/5 | 4 | Wiki completed | Completed | - | GitHub | 
 | 28/5 | 8 | Project presentation | Pending | - | Powerpoint | 
 
 ### **_Plan for long running times_**
