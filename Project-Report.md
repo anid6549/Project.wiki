@@ -201,13 +201,21 @@ Moreover, based on this analysis a comparison between the two environmental site
 ## Results & Discussion
 
 ### Genome Binning & Quality Assessment
-The metagenomic assembly and binning processess yielded a total of X high-quality bins across both sampling locations, D1 and D3. Bins were assessed using CheckM which revealed high completeness (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. 
+The metagenomic assembly and binning processess yielded a total of X high-quality bins across both sampling locations, D1 and D3. Bins were assessed using CheckM which revealed high completeness (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. In addition, 
+
+### Annotation
+Prokka annotation gave insights into the genomic features of the bins for both samples. The summary tables below show the number of coding sequences (CDS), rRNA, tRNA, tmRNA, and GC content for each bin. 
+
+As could be seen in the tables above, the annotations indicate that both samples have a diverse set of functional genes. More specifically, the bins for location D3 tend to have a little higher GC content.
 
 ### Taxonomic Classification
-
+Taxonomic classification of the bins using GTDB-Tk showed that . 
 
 ### Gene Expression Analysis
-Referring to section above "Expression Analysis", by looking at the plots for both samples it could be seen that. The expression analysis revealed clear differences in the transcriptional profiles between location D1 and D3. The top 10 most expressed genes were largely unique to each sample. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
+The HTSeq count data revealed clear differences in the expression profiles across the bins for both samples. By selecting the 10 top most expressed genes per bin (thus highest count), a summary plot was generated for each location D1 and D2 to visualize and compare gene expression between these two. between location D1 and D3. 
+    * D1 (SRR4342137): The expression profiles showed a higher abundance  
+
+The top 10 most expressed genes were largely unique to each sample. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
 
 ## Conclusion
 Through this project, the key aspects in the bioinformatics pipeline of the study by Thrash et al. (2017) were successfully replicated. This hands-on experience has enhanced the understanding of various bioinformatics methods and pipeline.
