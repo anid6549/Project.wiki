@@ -12,16 +12,15 @@ The aim of the study (stated above) was to analyse microbial genomes in marine r
 * To identify genes mostly associated with either hypoxic or oxic condition.
 * To investigate metabolic pathways that may be interesting for hypoxic adaptation. 
 
-OBS! Specify the sites included (take a look at the metadata) and which is the hypoxic or oxic site (they have names with a letter and a number when you look at the metadata file).
 
 ## **Type of sample**
-Seawater samples were collected from six different sites in the Gulf of Mexico (Trash et. al, 2017) between Atchafalaya Bay and Terrebonne Bay, four from low oxygen (hypoxic) and two from normal oxygen (oxic) sites. This designated area underwent seasonal hypoxia in 2013 and then the DO concentrations in this region differed from between 2.2 to 132 µmol·kg⁻¹. The site depth ranged from 8 to 30 meters and the hypoxic (≤2 mg·liter⁻¹ or 62.5 µmol·kg⁻¹) were found at D2, D3, E2A and E4. Originally the data set included samples from the bottom waters at the specified stations D1, D2, D3, E2, E2A and E4. However, in this project solely the stations D1 and D3 were selected to utilize for re-analysis. 
+Seawater samples were collected from six different sites in the Gulf of Mexico (Trash et. al, 2017) between Atchafalaya Bay and Terrebonne Bay, four from low oxygen (hypoxic) and two from normal oxygen (oxic) sites. This designated area underwent seasonal hypoxia in 2013 and then the DO concentrations in this region differed from between 2.2 to 132 µmol·kg⁻¹. The site depth ranged from 8 to 30 meters and the hypoxic (≤2 mg·liter⁻¹ or 62.5 µmol·kg⁻¹) were found at D2, D3, E2A and E4. Originally the data set included samples from the bottom waters at the specified locations D1, D2, D3, E2, E2A and E4. However, in this project solely the locations D1 and D3 were selected to utilize for re-analysis. 
 
 At each site, 10 liter of water were filtered to collect microbes, preserved in a solution and frozen until DNA and RNA were extracted. The genetic material was purified, checked for quality, and prepared for sequencing. Both DNA and RNA were extracted separetely from these samples. The extracted nucleic acids were sequenced using Illumina HiSeq 2000 platform, generating 100 base pair paired-end reads.
 
 Separate sequencing of the DNA and RNA generated 100 base pair reads, which are publicly accessible in the NCBI SRA repository. DNA sequences are available under the accession numbers SAMN05791315 (station D1) and SAMN05791317 (station D3), while RNA sequences can be found under SAMN05791321 (station D1) and SAMN05791323 (station D3).
 
-Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project is called "SRR4342129" (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
+Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project are called "SRR4342129" corresponding to biosample "SAMN05791315" provided at NCBI (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" corresponding to biosample ""SAMN05791317" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
 
 
 ## **Type of data**
@@ -39,6 +38,8 @@ Furthermore, the samples correspond to the different oxygen conditions to assess
 
 
 ## **Methods & Workflow**
+
+For more details about this section, see the page for "Project Report".
 
 ### **_Pipeline & softwares_**
 
