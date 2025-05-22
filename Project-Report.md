@@ -174,7 +174,7 @@ However, other bins such as bin 21 had a completeness of about 97 % while having
 Gene annotation was then performed to determine metabolic pathways using Prokka, which identifies and annotates genes from the assembled genomes. This step predicts for instance coding sequences (CDSs), transfer RNAs (tRNA) and ribosomal RNAs (rRNA). The output resulted in GFF files for each bin, which contained detailed information about gene positions and functions, as well as the corresponding FASTA files.  
 
 ## Phylogenetics (Taxonomic ID)
-The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_). 
+The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_), see table X and X below. 
 
 Moreover, the metrics "ANI" (Average Nucleotide Identity) and "alignment fraction" was provided. ANI calculates the genetic similarity between two microbial genomes, where a ≥95-96% ANI score in general indicates that the two genomes is associated with the same species. The alignment fraction a number referring to how much of the genome aligns to the reference.
 
@@ -182,13 +182,32 @@ Moreover, the metrics "ANI" (Average Nucleotide Identity) and "alignment fractio
 In this step, RNA sequencing reads were aligned to the assembled DNA contigs using BWA (version 0.7.17). The goal was to identify which parts of the assembled genome are being transcribed by mapping the RNA reads back to it. By doing this, it will reveal which genes where expressed and to what extent, which is essential for analyzing gene expression in next step (see below). The result of this mapping step is a set of BAM-files, one for each genome bin, containing the aligned RNA reads. All bins from the binning step above was used for the analysis.
 
 ## Expression Analysis
-The final step of this project was to perform an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). HTseq then counts the number of reads mapped to each specific gene, for every bin and the two different sites. 
+The final step of this project was to perform an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). HTseq then counts the number of reads mapped to each specific gene, for every bin and the two different sites. The output from this step will result in count tables in form of txt-files for each bin, showing the gene-ID and the count number. For illustration, a Python script was created with the aim to plot the 10 genes with highest count value for all bins, and for each sample. This resulted in the following plots below:
 
-The output from this step will result in count tables in form of txt-files for each bin, showing the gene-ID and the count number. In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
+![SRR4342137_top10_genes_by_bin](https://github.com/user-attachments/assets/bb76e36e-efd2-4e09-b073-873c5c3a339e)
+
+Figure X: Plot illustrating 10 genes with highest count value for all bins for location D1 (SRR4342137)
+
+![SRR4342139_top10_genes_by_bin](https://github.com/user-attachments/assets/0186407b-df22-46bd-8e51-8e11644339a2)
+
+
+Figure X: Plot illustrating 10 genes with highest count value for all bins for location D3 (SRR4342139)
+
+
+In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
 
 Moreover, based on this analysis a comparison between the two environmental sites (oxic location D1 and hypoxic location D3) could be done to investigate their differences.
 
 ## Results & Discussion
+
+### Genome Binning & Quality Assessment
+The metagenomic assembly and binning processess yielded a total of X high-quality bins across both sampling locations, D1 and D3. Bins were assessed using CheckM which revealed high completeness (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. 
+
+### Taxonomic Classification
+
+
+### Gene Expression Analysis
+Referring to section above "Expression Analysis", by looking at the plots for both samples it could be seen that. The expression analysis revealed clear differences in the transcriptional profiles between location D1 and D3. The top 10 most expressed genes were largely unique to each sample. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
 
 ## Conclusion
 Through this project, the key aspects in the bioinformatics pipeline of the study by Thrash et al. (2017) were successfully replicated. This hands-on experience has enhanced the understanding of various bioinformatics methods and pipeline.
