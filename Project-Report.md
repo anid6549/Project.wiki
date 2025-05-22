@@ -1,17 +1,20 @@
 # Project Report
 
 ## 0. Introduction
-   * All information about the article used for the project can be found under "Project Plan" as a single page separately.
+   * All information about the samples and more details regarding material/methods of the original study can be found under "Project Plan", see the section to the right.
    * For details commands, scripts, and additional figures, please see the code section.
+   * For an accurate comparison in the end, both samples were separately.
 
-This project aims to replicate and extend the findings of the article _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights xx.
+This project aims to replicate and extend the findings of the article _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights xx. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project is called "SRR4342129" (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
 
 ## 1. Preprocessing
+
+This intiating step was performed to ensure xx.
 
 ### 1.1 Quality control for DNA & RNA
 Initial quality assessment is essential for ensuring data reliability. FastQC was employed for evaluation of both the DNA and RNA raw sequencing reads before continuing with further analysis. This tool completes several analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content. 
 
-DNA Reads: FastQC analysis of DNA reads from stations D1 (SRR4342129) and D3 (SRR4342133) showed an indication of high-quality sequences with minimal adapter contamination and 
+DNA Reads: FastQC analysis of DNA reads from stations D1 and D3 showed an indication of high-quality sequences with minimal adapter contamination and 
 
 In Figure 1 below, xx. An example of one output from the FastQC can be seen below, illustrating the quality scores against all bases, representing high-quality raw sequencing data.
 
@@ -41,10 +44,51 @@ Figure 3: Figure 2: Illustration of FastQC "Quality per-base scores" for all tri
 
 
 ## 2. Metagenome assembly
-High-quality DNA reads from the preprocessing step (see above) were assembled into longer contiguous sequences (contigs) using MEGAHIT, a de novo assembler used for metagenomic data. This step goal reconstructed longer genomic sequences from short-reads (from Illumina), thus facilitating the finding of microbial genomes in the samples. This assembly with Megahit generates a contig file (final.contigs.fa) as the main result. 
+High-quality DNA reads from the preprocessing step (see above) were assembled into longer contiguous sequences (contigs) using MEGAHIT, a de novo assembler used for metagenomic data. Since both samples were separetely, the m
+
+This step goal reconstructed longer genomic sequences from short-reads (from Illumina), thus facilitating the finding of microbial genomes in the samples. This assembly with Megahit generates a contig file (final.contigs.fa) as the main result. 
+
 
 ## Quality control of assembly
-After the metagenome assembly, a quality check was done by using QUAST (Quality Assessment Tool for Genome Assemblies). This report will provide quality metrics such as the number of contigs (how fragmented the assembly is), total length (bp, sum of the length of all contigs) and **N50. This last metric is a statistic used to assess the quality of the genome assembly, thus a higher N50 indicates a better quality of the assembly with longer and more continuous contigs.
+After the metagenome assembly, a quality check was performed using QUAST (Quality Assessment Tool for Genome Assemblies). The output html report of QUAST will provide quality metrics for each sample, see table 1 and table 2 below. 
+
+The most relevant metrics provided were the total number of contigs, indicating how fragmented the assembly is where a higher number usually means more fragmentation. Moreover, the number of contigs that are at least 1000 base pairs long were given, filtering out tiny, irrelevant contigs. In addition, a metric providing the total length (>= 1000 bp), showing the combined length of all contigs with at least 1000 base pairs and thus will represent the usuable part of the assemble. 
+
+The metric N50 shows how , thus a higher N50 indicates a better quality of the assembly with longer and more continuous contigs. L50 on the other hand represents. 
+
+The last metric that is stated in the tables below represents the number of ambiguous bases (N’s) per 100.000 base pairs, where high values would indicate poor sequence resolution (gaps).
+
+
+Table 1: Metrics & corresponding value after quality control with QUAST for location D1
+
+
+| Metric | Value |
+| ------- | ---------- | 
+| Total number of contigs | 196 704 | 
+| Number of contigs (>= 1000 bp) | 62 870 | 
+| Total length (>= 1000 bp) | 139 Mbp | 
+| Largest contig | 111 957 bp | 
+| N50 | 1296 bp | 
+| L50 | 41 212 bp | 
+| # N's per 100 kbp | 0 |
+
+
+Table 2: Metrics & corresponding value after quality control with QUAST for location D3
+
+| Metric | Value |
+| ------- | ---------- | 
+| Total number of contigs | 178 103 | 
+| Number of contigs (>= 1000 bp) | 54 822 | 
+| Total length (>= 1000 bp) | 136 Mbp | 
+| Largest contig | 343 433 bp | 
+| N50 | 1368 bp | 
+| L50 | 31 985 bp | 
+| # N's per 100 kbp | 0 |
+
+As can be seen in Table 1 and 2 above, the metric N50 provides a low value and L50 a high value, for both samples. The low N50 value indicates that half of the assembly consist of contigs that are at most 1296 base pairs long (for location D1), which is relatively short, meaning there is no high number of long contiguous sequences. 
+
+Moreover, the high L50 value shows that 41 212 contigs (for location D1) is essential for covering 50 % of the genome, meaning the sample is highly fragmented. Common causes of the low N50 and high L50 usually is xx. This could possibly have affected xx, leading to xx later in the pipeline.
+
 
 ## Binning
 Metagenome assembly results in thousands of contigs (fragmented DNA sequences), however these are not assigned to any organism yet. With binning, the assembled contigs is grouped into bins using MetaBAT, where each bin represents an individual genome. The output of binning results in metagenome-assembled genomes (MAGs).
@@ -56,17 +100,19 @@ After the binning step, a quality assessment was performed using CheckM. This wi
 Gene annotation was then performed to determine metabolic pathways using Prokka, which identifies and annotates genes from the assembled genomes. This step predicts for instance coding sequences (CDSs), transfer RNAs (tRNA) and ribosomal RNAs (rRNA). The output resulted in GFF files for each bin, which contained detailed information about gene positions and functions, as well as the corresponding FASTA files.  
 
 ## Phylogenetics (Taxonomic ID)
-The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_). Moreover, the metrics "ANI" (Average Nucleotide Identity) and "alignment fraction" was provided. ANI calculates the genetic similarity between two microbial genomes, where a ≥95-96% ANI score in general indicates that the two genomes is associated with the same species. The alignment fraction a number referring to how much of the genome aligns to the reference.
+The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_). 
+
+Moreover, the metrics "ANI" (Average Nucleotide Identity) and "alignment fraction" was provided. ANI calculates the genetic similarity between two microbial genomes, where a ≥95-96% ANI score in general indicates that the two genomes is associated with the same species. The alignment fraction a number referring to how much of the genome aligns to the reference.
 
 ## RNA Mapping
 In this step, RNA sequencing reads were aligned to the assembled DNA contigs using BWA. The goal was to identify which parts of the assembled genome are being transcribed by mapping the RNA reads back to it. By doing this, it will reveal which genes where expressed and to what extent, which is essential for analyzing gene expression in next step (see below). The result of this mapping step is a set of BAM-files, one for each genome bin, containing the aligned RNA reads. All bins from the binning step above was used for the analysis.
 
 ## Expression Analysis
-Lastly, the final step of the project was to complete an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). Then HTseq counts the number of reads mapped to each specific gene for every bin and the two different sites. 
+The final step of this project was to perform an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). HTseq then counts the number of reads mapped to each specific gene, for every bin and the two different sites. 
 
 The output from this step will result in count tables in form of txt-files for each bin, showing the gene-ID and the count number. In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
 
-Moreover, based on this analysis a comparison between the two environmental sites (SRR4342137 and SRR4342139) could be done to investigate their differences.
+Moreover, based on this analysis a comparison between the two environmental sites (oxic location D1 and hypoxic location D3) could be done to investigate their differences.
 
 ## Results & Discussion
 
