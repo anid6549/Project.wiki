@@ -9,9 +9,11 @@
 ### 1.1 Quality control for DNA & RNA
 In this initiating step, a quality control was performed using FastQC. This was done for both the DNA and RNA raw sequencing reads to ensure high quality reads before continuing with further analysis. The FastQC completes a set of analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content. An example of one output from the FastQC can be seen below, illustrating the quality scores against all bases, representing high-quality raw sequencing data.
 
+
 ![fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/f91aee1e-765a-4d97-b798-18740b60419b)
 
 Figure 1: Illustration of FastQC "Quality per-base scores" for all DNA reads (pre-trimmed), including forward as well as reverse for both sites (SRR4342129 and SRR4342133).
+
 
 ![Untrimmed_RNA_fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/5fed3b86-b179-4301-8a9d-991fe3de9f05)
 
@@ -19,10 +21,11 @@ Figure 2: Illustration of FastQC "Quality per-base scores" for all untrimmed RNA
 
 
 ### 1.2 Read trimming
-The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. Therefore, the next step was to trim the RNA using Trimmomatic with the goal to remove low-quality bases from the reads to enhance the accuracy of the alignment. 
+The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. Therefore, read trimming for the RNA was essential and completed by using Trimmomatic. The goal was to remove low-quality bases from the reads to enhance the accuracy of the alignment. 
 
 ### 1.3. Quality control after trimming
-After this, another quality control check was completed for the trimmed RNA raw data using FastQC. Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
+Another quality control was then performed for the trimmed RNA raw data using FastQC. The results showed a higher. More specifically, . Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
+
 
 ![Trimmed_RNA_fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/8b579e45-aa2e-4745-9fdf-c9b9a80be8f9)
 
