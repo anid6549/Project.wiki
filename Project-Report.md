@@ -13,10 +13,13 @@ In this initiating step, a quality control was performed using FastQC. This was 
 
 Figure 1: Illustration of FastQC "Quality per-base scores" for all DNA reads (pre-trimmed), including forward as well as reverse for both sites (SRR4342129 and SRR4342133).
 
+![Untrimmed_RNA_fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/5fed3b86-b179-4301-8a9d-991fe3de9f05)
+
+Figure 2: Illustration of FastQC "Quality per-base scores" for all untrimmed RNA reads, including forward as well as reverse for both sites.
+
+
 ### 1.2 Read trimming
 The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. Therefore, the next step was to trim the RNA using Trimmomatic with the goal to remove low-quality bases from the reads to enhance the accuracy of the alignment. 
-
-Figure 2:
 
 ### 1.3. Quality control after trimming
 After this, another quality control check was completed for the trimmed RNA raw data using FastQC. Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
