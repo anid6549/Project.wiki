@@ -2,12 +2,18 @@
 
 ## 0. Introduction
    * All information about the article used for the project can be found under "Project Plan" as a single page separately.
-   * For details about, see the code section.
+   * For details commands, scripts, and additional figures, please see the code section.
+
+This project aims to replicate and extend the findings of the article _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights xx.
 
 ## 1. Preprocessing
 
 ### 1.1 Quality control for DNA & RNA
-In this initiating step, a quality control was performed using FastQC. This was done for both the DNA and RNA raw sequencing reads to ensure high quality reads before continuing with further analysis. The FastQC completes a set of analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content. An example of one output from the FastQC can be seen below, illustrating the quality scores against all bases, representing high-quality raw sequencing data.
+Initial quality assessment is essential for ensuring data reliability. FastQC was employed for evaluation of both the DNA and RNA raw sequencing reads before continuing with further analysis. This tool completes several analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content. 
+
+DNA Reads: FastQC analysis of DNA reads from stations D1 (SRR4342129) and D3 (SRR4342133) showed an indication of high-quality sequences with minimal adapter contamination and 
+
+In Figure 1 below, xx. An example of one output from the FastQC can be seen below, illustrating the quality scores against all bases, representing high-quality raw sequencing data.
 
 
 ![fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/f91aee1e-765a-4d97-b798-18740b60419b)
@@ -21,10 +27,12 @@ Figure 2: Illustration of FastQC "Quality per-base scores" for all untrimmed RNA
 
 
 ### 1.2 Read trimming
-The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. Therefore, read trimming for the RNA was essential and completed by using Trimmomatic. The goal was to remove low-quality bases from the reads to enhance the accuracy of the alignment. 
+The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. To enhance the quality of RNA reads, read trimming was done by using Trimmomatic. This step removed low-quality bases and adapter sequences which resulted in a higher the accuracy of the alignment. 
 
 ### 1.3. Quality control after trimming
-Another quality control was then performed for the trimmed RNA raw data using FastQC. The results showed a higher. More specifically, . Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
+Post-trimming, another quality control was performed for the trimmed RNA raw data using FastQC. This was done to confirm the enhancement in read quality after trimming. 
+
+As can be seen in Figure 3 below, . For comparison, see Figure 2 above, it. More specifically, the adapter content ranged from between 35-20 % for the untrimmed RNA, while for the trimmed RNA reads no adapter contamination >0.1 % could be found. Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
 
 
 ![Trimmed_RNA_fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/8b579e45-aa2e-4745-9fdf-c9b9a80be8f9)
@@ -33,13 +41,13 @@ Figure 3: Figure 2: Illustration of FastQC "Quality per-base scores" for all tri
 
 
 ## 2. Metagenome assembly
-This step was performed to assemble DNA reads into longer contiguous sequences (contigs) using Megahit. The goal of this assembly was to reconstruct microbial genomes from metagenomic data". This assembly with Megahit generates a contig file (final.contigs.fa) as the main result. 
+High-quality DNA reads from the preprocessing step (see above) were assembled into longer contiguous sequences (contigs) using MEGAHIT, a de novo assembler used for metagenomic data. This step goal reconstructed longer genomic sequences from short-reads (from Illumina), thus facilitating the finding of microbial genomes in the samples. This assembly with Megahit generates a contig file (final.contigs.fa) as the main result. 
 
 ## Quality control of assembly
 After the metagenome assembly, a quality check was done by using QUAST (Quality Assessment Tool for Genome Assemblies). This report will provide quality metrics such as the number of contigs (how fragmented the assembly is), total length (bp, sum of the length of all contigs) and **N50. This last metric is a statistic used to assess the quality of the genome assembly, thus a higher N50 indicates a better quality of the assembly with longer and more continuous contigs.
 
 ## Binning
-From the metagenome assembly we get thousand of contigs (fragmented DNA sequences), but the issue is that these are not assigned to any organism yet. Therefore, the assembled contigs were now grouped into bins, where each bin represents one assumed genome. This was done by using MetaBAT. The outcome of the binning step is the produce of metagenome-assembled genomes (MAGs).
+Metagenome assembly results in thousands of contigs (fragmented DNA sequences), however these are not assigned to any organism yet. With binning, the assembled contigs is grouped into bins using MetaBAT, where each bin represents an individual genome. The output of binning results in metagenome-assembled genomes (MAGs).
 
 ## Quality control of bins
 After the binning step, a quality assessment was performed using CheckM. This will verify the quality of the bins by estimating completeness and contamination for each bin. The metric completeness (%) indicates how much of the genome is recovered, evaluated based on the presence of marker genes and contamination (%) reflects the extent of unwanted DNA from other organisms or strains that exists in the bin.
@@ -60,9 +68,10 @@ The output from this step will result in count tables in form of txt-files for e
 
 Moreover, based on this analysis a comparison between the two environmental sites (SRR4342137 and SRR4342139) could be done to investigate their differences.
 
-## Results
+## Results & Discussion
 
-## Analysis & Discussion
+## Conclusion
+This project replicated key aspects of the study by Thrash et al. (2017) 
 
 TO INCLUDE IN THE REPORT:
 - describe the problem (the article)
