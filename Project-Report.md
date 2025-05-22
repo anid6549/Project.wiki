@@ -24,7 +24,10 @@ The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. 
 ### 1.3. Quality control after trimming
 After this, another quality control check was completed for the trimmed RNA raw data using FastQC. Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
 
-Figure 3: 
+![Trimmed_RNA_fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/8b579e45-aa2e-4745-9fdf-c9b9a80be8f9)
+
+Figure 3: Figure 2: Illustration of FastQC "Quality per-base scores" for all trimmed RNA reads, including forward as well as reverse for both sites.
+
 
 ## 2. Metagenome assembly
 This step was performed to assemble DNA reads into longer contiguous sequences (contigs) using Megahit. The goal of this assembly was to reconstruct microbial genomes from metagenomic data". This assembly with Megahit generates a contig file (final.contigs.fa) as the main result. 
