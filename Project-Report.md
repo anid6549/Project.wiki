@@ -5,7 +5,9 @@
    * For details commands, scripts, and additional figures, please see the code section.
    * For an accurate comparison in the end, both samples were separately.
 
-This project aims to replicate and extend the findings of the article _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights xx. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project is called "SRR4342129" (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
+This project aims to replicate and extend the findings of the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights xx. 
+
+Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project are called "SRR4342129" corresponding to biosample "SAMN05791315" provided at NCBI (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" corresponding to biosample ""SAMN05791317" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
 
 ## 1. Preprocessing
 
@@ -87,7 +89,7 @@ Table 2: Metrics & corresponding value after quality control with QUAST for loca
 
 As can be seen in Table 1 and 2 above, the metric N50 provides a low value and L50 a high value, for both samples. The low N50 value indicates that half of the assembly consist of contigs that are at most 1296 base pairs long (for location D1), which is relatively short, meaning there is no high number of long contiguous sequences. 
 
-Moreover, the high L50 value shows that 41 212 contigs (for location D1) is essential for covering 50 % of the genome, meaning the sample is highly fragmented. Common causes of the low N50 and high L50 usually is xx. This could possibly have affected xx, leading to xx later in the pipeline.
+Moreover, the high L50 value shows that 41 212 contigs (for location D1) is essential for covering 50 % of the genome, meaning the sample is highly fragmented. Common causes of the low N50 and high L50 usually is xx. This could possibly have affected xx, leading to a great impact later in the pipeline.
 
 
 ## Binning
@@ -117,7 +119,7 @@ Moreover, based on this analysis a comparison between the two environmental site
 ## Results & Discussion
 
 ## Conclusion
-This project replicated key aspects of the study by Thrash et al. (2017) 
+Through this project, the key aspects in the bioinformatics pipeline of the study by Thrash et al. (2017) were successfully replicated. This hands-on experience has enhanced the understanding of various bioinformatics methods and pipeline.
 
 TO INCLUDE IN THE REPORT:
 - describe the problem (the article)
