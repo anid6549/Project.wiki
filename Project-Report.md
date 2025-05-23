@@ -56,9 +56,9 @@ After the metagenome assembly, a quality check was performed using QUAST (Qualit
 
 The most relevant metrics provided were the total number of contigs, indicating how fragmented the assembly is where a higher number usually means more fragmentation. Moreover, the number of contigs that are at least 1000 base pairs long were given, filtering out tiny, irrelevant contigs. In addition, a metric providing the total length (>= 1000 bp), showing the combined length of all contigs with at least 1000 base pairs and thus will represent the usuable part of the assemble. 
 
-The metric N50 shows how , thus a higher N50 indicates a better quality of the assembly with longer and more continuous contigs. L50 on the other hand represents. 
+The metric N50 shows how well the genome have been assembled by indicating the length of the shortest contig at 50 % of the total assembly length. A higher N50 indicates a better assembly quality with longer and more continuous contigs. L50 on the other hand, represents the smallest number of contigs whose combined length makes up at least 50 % of the total assembly. A lower L50 value means fewer and longer contigs are needed to reach half of the assembly, which is another indicator of a more contiguous and better assembly.  
 
-The last metric that is stated in the tables below represents the number of ambiguous bases (N’s) per 100.000 base pairs, where high values would indicate poor sequence resolution (gaps).
+The last metric that is stated in the tables below represents the number of ambiguous bases (N’s) per 100.000 base pairs, where high values would indicate poor sequence resolution (gaps). However, for both samples this value was zero, see Table 1 and 2 below.
 
 
 Table 1: Metrics & corresponding value after quality control with QUAST for location D1
