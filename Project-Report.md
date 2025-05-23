@@ -327,28 +327,35 @@ Moreover, based on this analysis a comparison between the two environmental site
 
 ## Results & Discussion
 
-### Genome Binning & Quality Assessment
-The metagenomic assembly and binning processess yielded a total of X high-quality bins across both sampling locations, D1 and D3. Bins were assessed using CheckM which revealed high completeness (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. In addition, 
+### Genome Quality & Assembly
+The quality control steps performed using CheckM (see Table X) demonstrated that many bins from both samples, SRR4342129 (D1) and SRR4342133 (D3) had high completeness values (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. However, some bins had higher contamination levels, which suggests that parts of the genome may come from different organisms. 
+
 
 ### Annotation
-Prokka annotation gave insights into the genomic features of the bins for both samples. The summary tables below show the number of coding sequences (CDS), rRNA, tRNA, tmRNA, and GC content for each bin. 
+Annotation of genome bins with Prokka allowed detailed insight into the gene content (Tables X and X), such as what kind of gene each bin had. Both samples had similar types of genes, including coding sequences (CDS), rRNA, and tRNA genes. However, bins from D3 had a slightly higher number of genes on average. This could mean that microbes in D3 are more flexible or do more things. In addition, the functions found in the genomes match the taxonomic classifications, thus giving an idea of what kinds of biological processes are occuring in each sample.
+
+
+The summary tables below show the number of coding sequences (CDS), rRNA, tRNA, tmRNA, and GC content for each bin. 
 
 As could be seen in the tables above, the annotations indicate that both samples have a diverse set of functional genes. More specifically, the bins for location D3 tend to have a little higher GC content.
 
 ### Taxonomic Classification
-Taxonomic classification of the bins using GTDB-Tk showed that . 
+Using GTDB-Tk the genomes were classified to see what organisms they belonged to. Bins from D1 mostly came from the groups Euryarchaeota and Proteobacteria, while D3 had more Thaumarchaeota and Bacteroidota (see Taxonomic Tables in section X). This indicates that the microbial communities in D1 and D3 are different, probably because the environments they were taken from are also different.
+
+Moreover, many of the bins were classified down to the genus or species level, which could facilitate the understanding of possible functions and roles in the environment.
 
 ### Gene Expression Analysis
-The HTSeq count data revealed clear differences in the expression profiles across the bins for both samples. By selecting the 10 top most expressed genes per bin (thus highest count), a summary plot was generated for each location D1 and D2 to visualize and compare gene expression between these two. between location D1 and D3. 
-    * D1 (SRR4342137): The expression profiles showed a higher abundance  
+The HTSeq count data revealed clear differences in the expression profiles across the bins for both samples (see Figure X and X above). By selecting the 10 top most expressed genes per bin (thus highest count), a summary plot was generated for each location D1 and D2 to visualize and compare gene expression between these two. For example, in location D1, many highly expressed genes were related to methane processing, which matches the presence of Euryarchaeota.
 
 The top 10 most expressed genes were largely unique to each sample. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
 
 ## Conclusion
-Through this project, the key aspects in the bioinformatics pipeline of the study by Thrash et al. (2017) were successfully replicated. This hands-on experience has enhanced the understanding of various bioinformatics methods and pipeline.
+In this project, we studied the microbial communities from two different environments by assembling and analyzing their DNA and RNA. By doing this we were able to:
+   * Reconstruct complete and high-quality microbial genomes.
+   * Identify the types of organisms in each sample.
+   * Understand the possible functions of these organisms.
+   * See which genes are most active in each environment.
 
-TO INCLUDE IN THE REPORT:
-- describe the problem (the article)
-- explain why you did each step
-- comment on my results and show some results by plots (to make it more interesting)
-- remember it is about biology, especially the differences between the two sites (oxotic and ), not need for introduction etc
+In addition, the key aspects in the bioinformatics pipeline of the study by Thrash et al. (2017) were successfully replicated. This hands-on experience has enhanced the understanding of various bioinformatics methods and pipeline.
+
+Clear differences were found between the two samples, both in terms of which microbes were present and what functions they were performing. This likely reflects the differences in the environments they came from.
