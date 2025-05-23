@@ -1,8 +1,8 @@
 # Project Report
 
 ## 1. Introduction & information
-   * All information about the samples and more details regarding material/methods of the original study can be found under "Project Plan", see the section to the right.
-   * For details about commands, scripts, and additional figures, please see the code section.
+   * All information about the samples and more details regarding material/methods of the original study are available under "Project Plan".
+   * For details on commands, scripts, and additional figures, please see the "Code" section.
    * To allow a direct comparison in the end of the project, both samples were processed independently throughout the entire workflow.
 
 This project aims to replicate and extend the findings of the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. This was done by using metagenomic sequencing data, obtained from "dead zones", areas that have seasonal or persistent low dissolved oxygen (DO) levels (known as hypoxic regions). Hypoxia is defined as DO concentration below 2.0 mg·liter⁻¹ or 62.5 µmol·kg⁻¹. 
@@ -313,21 +313,22 @@ Table 8: Taxonomic placement for each bin for location D3
 In this step, RNA sequencing reads were aligned to the assembled DNA contigs using BWA (version 0.7.17). The goal was to identify which parts of the assembled genome are being transcribed by mapping the RNA reads back to it. By doing this, it will reveal which genes where expressed and to what extent, which is essential for analyzing gene expression in next step (see below). The result of this mapping step is a set of BAM-files, one for each genome bin, containing the aligned RNA reads. All bins from the binning step above was used for the analysis.
 
 ## 10. Expression Analysis
-The final step of this project was to perform an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). HTseq then counts the number of reads mapped to each specific gene, for every bin and the two different sites. The output from this step will result in count tables in form of txt-files for each bin, showing the gene-ID and the count number. For illustration, a Python script was created with the aim to plot the 10 genes with highest count value for all bins, and for each sample. This resulted in the following plots below:
+The final step of this project was to perform an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from the mapping step as well as the gene annotation files (GFF files) generated with Prokka. HTseq then counts the number of reads mapped to each specific gene, for every bin and the two different sites. In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
+
+The output from this step will result in count tables in form of txt-files for each bin, showing the gene-ID and the count number. For illustration, a Python script was created with the aim to plot the 10 genes with highest count value for all bins, and for each sample. This resulted in the two different gene expression plots, see below:
 
 ![SRR4342137_top10_genes_by_bin](https://github.com/user-attachments/assets/bb76e36e-efd2-4e09-b073-873c5c3a339e)
 
 Figure 4: Plot illustrating 10 genes with highest count value for all bins for location D1 (SRR4342137)
+
+The bar plot above, see Figure 4, represents the top 10 genes with highest read counts across different bins for sample SRR4342137 in location D1. Each bar represents a specific gene found in a particular bin, and the height of the bar corresponds to the number of reads aligned to that gene. This figure helps highlight which genes are most actively transcribed in the D1 location sample and from which bin (a representation of microbial genomes) they come from.
 
 ![SRR4342139_top10_genes_by_bin](https://github.com/user-attachments/assets/0186407b-df22-46bd-8e51-8e11644339a2)
 
 
 Figure 5: Plot illustrating 10 genes with highest count value for all bins for location D3 (SRR4342139)
 
-
-In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
-
-Moreover, based on this analysis a comparison between the two environmental sites (oxic location D1 and hypoxic location D3) could be done to investigate their differences.
+Similar to Figure 4 above, the plot in Figure 5 shows the top 10 most expressed genes in the SRR4342139 sample from location D3. 
 
 ## 11. Results & Discussion
 
@@ -351,7 +352,9 @@ Moreover, many of the bins were classified down to the genus or species level, w
 ### Gene Expression Analysis
 The HTSeq count data revealed clear differences in the expression profiles across the bins for both samples (see Figure 4 and 5 above). By selecting the 10 top most expressed genes per bin (thus highest count), a summary plot was generated for each location D1 and D2 to visualize and compare gene expression between these two. For example, in location D1, many highly expressed genes were related to methane processing, which matches the presence of Euryarchaeota.
 
-The top 10 most expressed genes were largely unique to each sample. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
+Moreover, the gene IDs in the top 10 most expressed genes differ between the two samples, indicating that different functional genes are being actively transcribed. Since different bins dominate for each sample, it likely means that the microbial populations at location D1 and D3 are not the same. This could be due to differences in environmental conditions, for instance nutrient availability, oxygen levels (oxic vs hypoxic) or contaminants. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
+
+In addition, due to the varying gene expression patterns it could mean that microbes in D1 and D3 respectively are having different biological roles. For instance, D1 might have a larger amount of genes involved in energy production, while D3 might show more genes related to stress response or nitrogen cycling.
 
 ## 12. Conclusion
 In this project, we studied the microbial communities from two different environments by assembling and analyzing their DNA and RNA. By doing this we were able to:
@@ -360,6 +363,10 @@ In this project, we studied the microbial communities from two different environ
    * Understand the possible functions of these organisms.
    * See which genes are most active in each environment.
 
-In addition, the key aspects in the bioinformatics pipeline of the study by Thrash et al. (2017) were successfully replicated. This hands-on experience has enhanced the understanding of various bioinformatics methods and pipeline.
+In addition, the key steps in the bioinformatics pipeline used in the study by Thrash et al. (2017) were successfully replicated. This included quality control, assembly, binning, annotation, taxonomic classification, and transcriptomic analysis. This hands-on experience provided valuable insights into how metagenomic and metatranscriptomic data can be processed and interpreted.
 
-Clear differences were found between the two samples, both in terms of which microbes were present and what functions they were performing. This likely reflects the differences in the environments they came from.
+Clear differences were found between the two samples, both regarding which microbes were present and which functions were most active. For instance, the dominant bins and expressed genes varied between location D1 and D3, which might suggest that each environment supports distinct microbial communities and activities. This could potentially be due to differences in factors such as nutrient levels, oxygen availability, or other site-specific conditions. 
+
+Overall, the project demonstrated how the analysis of DNA and RNA data can give a better insight of which microbes are present and what functions they have in their environment.
+
+
