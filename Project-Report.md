@@ -3,22 +3,21 @@
 ## 0. Introduction
    * All information about the samples and more details regarding material/methods of the original study can be found under "Project Plan", see the section to the right.
    * For details commands, scripts, and additional figures, please see the code section.
-   * For an accurate comparison in the end, both samples were separately.
+   * To allow a direct comparison in the end of the project, both samples were processed independently throughout the entire workflow.
 
-This project aims to replicate and extend the findings of the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights xx. 
+This project aims to replicate and extend the findings of the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights into the genes present and active in the microbial communities. 
 
 Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project are called "SRR4342129" corresponding to biosample "SAMN05791315" provided at NCBI (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" corresponding to biosample ""SAMN05791317" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
 
 ## 1. Preprocessing
 
-This intiating step was performed to ensure xx.
 
 ### 1.1 Quality control for DNA & RNA
 Initial quality assessment is essential for ensuring data reliability. FastQC was employed for evaluation of both the DNA and RNA raw sequencing reads before continuing with further analysis. This tool completes several analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content. 
 
 DNA Reads: FastQC analysis of DNA reads from stations D1 and D3 showed an indication of high-quality sequences with minimal adapter contamination and 
 
-In Figure 1 below, xx. An example of one output from the FastQC can be seen below, illustrating the quality scores against all bases, representing high-quality raw sequencing data.
+In Figure 1 below, the overall quality of the DNA raw sequencing reads are illustrated. The plot shows the quality scores across all bases in the reads, where higher scores indicate better quality. The example for FastQC below displays that most bases have high-quality scores throughout the length of the reads, confirming that the raw sequencing data has a good quality and is suitable for further analysis.
 
 
 ![fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/f91aee1e-765a-4d97-b798-18740b60419b)
@@ -30,6 +29,7 @@ Figure 1: Illustration of FastQC "Quality per-base scores" for all DNA reads (pr
 
 Figure 2: Illustration of FastQC "Quality per-base scores" for all untrimmed RNA reads, including forward as well as reverse for both sites.
 
+Figure 2 above shows the results for the RNA untrimmed raw sequencing data, illustrating that the untrimmed RNA reads revealed low quality scores at the end of the sequences. Furthermore, the FastQC report detected adapter contamination and a high level of duplicated reads. Despite these metrics, the amount of ambiguous bases (N-content) was minimal. Overall, the data quality was insufficient for direct use and trimming the reads was essential before continuing with further analysis.
 
 ### 1.2 Read trimming
 The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. To enhance the quality of RNA reads, read trimming was done by using Trimmomatic. This step removed low-quality bases and adapter sequences which resulted in a higher the accuracy of the alignment. 
@@ -37,7 +37,7 @@ The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. 
 ### 1.3. Quality control after trimming
 Post-trimming, another quality control was performed for the trimmed RNA raw data using FastQC. This was done to confirm the enhancement in read quality after trimming. 
 
-As can be seen in Figure 3 below, . For comparison, see Figure 2 above, it. More specifically, the adapter content ranged from between 35-20 % for the untrimmed RNA, while for the trimmed RNA reads no adapter contamination >0.1 % could be found. Now, having high-quality cleaned RNA and DNA raw sequencing reads we could proceed to the next step.
+As can be seen in Figure 3 below, the trimming process was successful with consistent high per-base scores since the low-quality bases and adapter sequences were removed. For comparison, see Figure 2 above. More specifically, the adapter content ranged from between 35-20 % for the untrimmed RNA, while for the trimmed RNA reads no adapter contamination >0.1 % could be found. In addition, the N-content were still minimal and the number of duplicated sequences decreased. Now, having high-quality cleaned RNA and DNA raw sequencing reads, the next step in the pipeline could be started.
 
 
 ![Trimmed_RNA_fastqc_per_base_sequence_quality_plot](https://github.com/user-attachments/assets/8b579e45-aa2e-4745-9fdf-c9b9a80be8f9)
@@ -46,13 +46,13 @@ Figure 3: Figure 2: Illustration of FastQC "Quality per-base scores" for all tri
 
 
 ## 2. Metagenome assembly
-High-quality DNA reads from the preprocessing step (see above) were assembled into longer contiguous sequences (contigs) using MEGAHIT, a de novo assembler used for metagenomic data. Since both samples were separetely, the m
+High-quality DNA reads from the preprocessing step (see above) were assembled into longer contiguous sequences (contigs) using MEGAHIT, a de novo assembler used for metagenomic data. The assembler was run with the following settings: k-mer sizes ranging from 21 to 81, stepping by 20 (--k-min 21 --k-max 81 --k-step 20). Since the DNA reads were mostly 101 base pairs long, a minimum k-mer of 21 was chosen to maintain sensitivity, especially for detecting species present in low amounts. The maximum k-mer size of 81 was selected to enhance the total accuracy of the assembly and also handle repetitive sequences better. Using steps of 20 means MEGAHIT tries k-mers of 21, 41, 61, and 81. This way, it finds a good balance between accuracy and how much computer power is needed. Smaller steps would be more precise but take much longer to run.
 
-This step goal reconstructed longer genomic sequences from short-reads (from Illumina), thus facilitating the finding of microbial genomes in the samples. This assembly with Megahit generates a contig file (final.contigs.fa) as the main result. 
+This step goal reconstructed longer genomic sequences from short-reads (from Illumina), thus facilitating the finding of microbial genomes in the samples. This metagenome assembly with Megahit generates a file (final.contigs.fa) as the main result, consisting of all the assembled contigs in FASTA format. 
 
 
 ## Quality control of assembly
-After the metagenome assembly, a quality check was performed using QUAST (Quality Assessment Tool for Genome Assemblies). The output html report of QUAST will provide quality metrics for each sample, see table 1 and table 2 below. 
+After the metagenome assembly, a quality check was performed using QUAST (Quality Assessment Tool for Genome Assemblies). The output html report of QUAST will provide quality metrics for each sample, see Table 1 and 2 below. 
 
 The most relevant metrics provided were the total number of contigs, indicating how fragmented the assembly is where a higher number usually means more fragmentation. Moreover, the number of contigs that are at least 1000 base pairs long were given, filtering out tiny, irrelevant contigs. In addition, a metric providing the total length (>= 1000 bp), showing the combined length of all contigs with at least 1000 base pairs and thus will represent the usuable part of the assemble. 
 
@@ -98,7 +98,7 @@ Metagenome assembly results in thousands of contigs (fragmented DNA sequences), 
 ## Quality control of bins
 After the binning step, a quality assessment was performed using CheckM. This will verify the quality of the bins by estimating completeness and contamination for each bin. The metric completeness (%) indicates how much of the genome is recovered, evaluated based on the presence of marker genes and contamination (%) reflects the extent of unwanted DNA from other organisms or strains that exists in the bin.
 
-Table X: Metrics for CheckM quality control for location D1.
+Table 3: Metrics for CheckM quality control for location D1.
 
 | Bin    | Marker Lineage      |   # Genomes |   # Markers |   # Marker Sets |   0 |   1 |   2 |   3 |   4 |   5+ |   Completeness (%) |   Contamination (%) |   Genome Size (bp) |   # Contigs |   N50 (contigs) |   GC Content (%) |
 |:-------|:--------------------|------------:|------------:|----------------:|----:|----:|----:|----:|----:|-----:|-------------------:|--------------------:|-------------------:|------------:|----------------:|-----------------:|
@@ -128,7 +128,7 @@ Table X: Metrics for CheckM quality control for location D1.
 | bin.17 | k__Bacteria         |        2921 |         146 |              90 |  39 | 105 |   2 |   0 |   0 |    0 |              67.59 |                1.67 |            5477957 |         997 |            5911 |            55.51 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
 
 
-Table X: Metrics for CheckM quality control for location D3.
+Table 4: Metrics for CheckM quality control for location D3.
 
 | Bin    | Marker Lineage         |   # Genomes |   # Markers |   # Marker Sets |   0 |   1 |   2 |   3 |   4 |   5+ |   Completeness (%) |   Contamination (%) |   Genome Size (bp) |   # Contigs |   N50 (contigs) |   GC Content (%) |
 |:-------|:-----------------------|------------:|------------:|----------------:|----:|----:|----:|----:|----:|-----:|-------------------:|--------------------:|-------------------:|------------:|----------------:|-----------------:|
@@ -174,7 +174,7 @@ However, other bins such as bin 21 had a completeness of about 97 % while having
 Gene annotation was then performed to determine metabolic pathways using Prokka, which identifies and annotates genes from the assembled genomes. This step predicts for instance coding sequences (CDSs), transfer RNAs (tRNA) and ribosomal RNAs (rRNA). The output resulted in GFF files for each bin, which contained detailed information about gene positions and functions, as well as the corresponding FASTA files.  
 
 
-Table X: Summary of annotation results using Prokka for all bins for location D1.
+Table 5: Summary of annotation results using Prokka for all bins for location D1.
 
 | Bin    |   Contigs |    Bases |   CDS |   rRNA |   tRNA |   tmRNA |
 |:-------|----------:|---------:|------:|-------:|-------:|--------:|
@@ -205,7 +205,7 @@ Table X: Summary of annotation results using Prokka for all bins for location D1
 
 
 
-Table X: Summary of annotation results using Prokka for all bins for location D3.
+Table 6: Summary of annotation results using Prokka for all bins for location D3.
 
 | Bin    |   Contigs |   Bases |   CDS |   rRNA |   tRNA |   tmRNA |
 |:-------|----------:|--------:|------:|-------:|-------:|--------:|
@@ -243,9 +243,16 @@ Table X: Summary of annotation results using Prokka for all bins for location D3
 
 
 ## Phylogenetics (Taxonomic ID)
-The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_), see table X and X below. 
+To determine the taxonomic identity of the assembled genome bins GTDB-Tk was used, a tool designed to classifiy genomes based on the Genome Taxonomy Database (GTDB). GTDB-Tk works by identifying a set of conserved marker genes for each genome bin. These genes are then aligned and combined to place each bin into a reference phylogenetic tree built from thousands of known genomes. Once positioned in the tree, each bin is then compared to nearby genomes using the following two metrics:
+   * Average Nucleotide Identity (ANI): This metric measures the percentage of shared DNA sequence between the bin and its closest known genome, where a ≥95-96% ANI score in general indicates that the two genomes is associated with the same species. 
+   * Alignment Fraction (AF): The alignment fraction a number referring to how much of the genome aligns to the reference.
 
-Table X: Taxonomic placement for each bin for location D1
+Based on these comparisons, bins are either matched to known species or flagged as potentially novel if no close match is found. GTDB-Tk assigns taxonomic labels: domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_), where possible. If the genome is too different from known references, the classification could stop at a higher taxonomic level or be labeled as novel.
+
+The output of this step is a taxonomy context for each MAG, see table 7 and 8 below. 
+
+
+Table 7: Taxonomic placement for each bin for location D1
 
 | Bin    | Domain                | Phylum               | Class                  | Order               | Family                | Genus          | Species                    |
 |:-------|:----------------------|:---------------------|:-----------------------|:--------------------|:----------------------|:---------------|:---------------------------|
@@ -269,7 +276,7 @@ Table X: Taxonomic placement for each bin for location D1
 
 
 
-Table X: Taxonomic placement for each bin for location D3
+Table 8: Taxonomic placement for each bin for location D3
 
 | Bin    | Domain                | Phylum             | Class                  | Order               | Family                | Genus              | Species                      |
 |:-------|:----------------------|:-------------------|:-----------------------|:--------------------|:----------------------|:-------------------|:-----------------------------|
@@ -302,9 +309,6 @@ Table X: Taxonomic placement for each bin for location D3
 
 
 
-
-Moreover, the metrics "ANI" (Average Nucleotide Identity) and "alignment fraction" was provided. ANI calculates the genetic similarity between two microbial genomes, where a ≥95-96% ANI score in general indicates that the two genomes is associated with the same species. The alignment fraction a number referring to how much of the genome aligns to the reference.
-
 ## RNA Mapping
 In this step, RNA sequencing reads were aligned to the assembled DNA contigs using BWA (version 0.7.17). The goal was to identify which parts of the assembled genome are being transcribed by mapping the RNA reads back to it. By doing this, it will reveal which genes where expressed and to what extent, which is essential for analyzing gene expression in next step (see below). The result of this mapping step is a set of BAM-files, one for each genome bin, containing the aligned RNA reads. All bins from the binning step above was used for the analysis.
 
@@ -313,12 +317,12 @@ The final step of this project was to perform an activity analysis of the differ
 
 ![SRR4342137_top10_genes_by_bin](https://github.com/user-attachments/assets/bb76e36e-efd2-4e09-b073-873c5c3a339e)
 
-Figure X: Plot illustrating 10 genes with highest count value for all bins for location D1 (SRR4342137)
+Figure 4: Plot illustrating 10 genes with highest count value for all bins for location D1 (SRR4342137)
 
 ![SRR4342139_top10_genes_by_bin](https://github.com/user-attachments/assets/0186407b-df22-46bd-8e51-8e11644339a2)
 
 
-Figure X: Plot illustrating 10 genes with highest count value for all bins for location D3 (SRR4342139)
+Figure 5: Plot illustrating 10 genes with highest count value for all bins for location D3 (SRR4342139)
 
 
 In addition, the analysis also provided information such as "_not_aligned" (showing the number of reads that did not align to the genome at all) or "_too_low_aQual" (the number of reads that had too low quality alignment to be counted).
@@ -328,11 +332,11 @@ Moreover, based on this analysis a comparison between the two environmental site
 ## Results & Discussion
 
 ### Genome Quality & Assembly
-The quality control steps performed using CheckM (see Table X) demonstrated that many bins from both samples, SRR4342129 (D1) and SRR4342133 (D3) had high completeness values (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. However, some bins had higher contamination levels, which suggests that parts of the genome may come from different organisms. 
+The quality control steps performed using CheckM (see Table 3 and 4 above) demonstrated that many bins from both samples, SRR4342129 (D1) and SRR4342133 (D3) had high completeness values (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. However, some bins had higher contamination levels, which suggests that parts of the genome may come from different organisms. 
 
 
 ### Annotation
-Annotation of genome bins with Prokka allowed detailed insight into the gene content (Tables X and X), such as what kind of gene each bin had. Both samples had similar types of genes, including coding sequences (CDS), rRNA, and tRNA genes. However, bins from D3 had a slightly higher number of genes on average. This could mean that microbes in D3 are more flexible or do more things. In addition, the functions found in the genomes match the taxonomic classifications, thus giving an idea of what kinds of biological processes are occuring in each sample.
+Annotation of genome bins with Prokka allowed detailed insight into the gene content (Tables 5 and 6), such as what kind of gene each bin had. Both samples had similar types of genes, including coding sequences (CDS), rRNA, and tRNA genes. However, bins from D3 had a slightly higher number of genes on average. This could mean that microbes in D3 are more flexible or do more things. In addition, the functions found in the genomes match the taxonomic classifications, thus giving an idea of what kinds of biological processes are occuring in each sample.
 
 
 The summary tables below show the number of coding sequences (CDS), rRNA, tRNA, tmRNA, and GC content for each bin. 
@@ -340,12 +344,12 @@ The summary tables below show the number of coding sequences (CDS), rRNA, tRNA, 
 As could be seen in the tables above, the annotations indicate that both samples have a diverse set of functional genes. More specifically, the bins for location D3 tend to have a little higher GC content.
 
 ### Taxonomic Classification
-Using GTDB-Tk the genomes were classified to see what organisms they belonged to. Bins from D1 mostly came from the groups Euryarchaeota and Proteobacteria, while D3 had more Thaumarchaeota and Bacteroidota (see Taxonomic Tables in section X). This indicates that the microbial communities in D1 and D3 are different, probably because the environments they were taken from are also different.
+Using GTDB-Tk the genomes were classified to see what organisms they belonged to. Bins from D1 mostly came from the groups Euryarchaeota and Proteobacteria, while D3 had more Thaumarchaeota and Bacteroidota (see Tables 7 and 8 above). This indicates that the microbial communities in D1 and D3 are different, probably because the environments they were taken from are also different.
 
 Moreover, many of the bins were classified down to the genus or species level, which could facilitate the understanding of possible functions and roles in the environment.
 
 ### Gene Expression Analysis
-The HTSeq count data revealed clear differences in the expression profiles across the bins for both samples (see Figure X and X above). By selecting the 10 top most expressed genes per bin (thus highest count), a summary plot was generated for each location D1 and D2 to visualize and compare gene expression between these two. For example, in location D1, many highly expressed genes were related to methane processing, which matches the presence of Euryarchaeota.
+The HTSeq count data revealed clear differences in the expression profiles across the bins for both samples (see Figure 4 and 5 above). By selecting the 10 top most expressed genes per bin (thus highest count), a summary plot was generated for each location D1 and D2 to visualize and compare gene expression between these two. For example, in location D1, many highly expressed genes were related to methane processing, which matches the presence of Euryarchaeota.
 
 The top 10 most expressed genes were largely unique to each sample. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
 
