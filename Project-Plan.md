@@ -20,7 +20,7 @@ At each site, 10 liter of water were filtered to collect microbes, preserved in 
 
 Separate sequencing of the DNA and RNA generated 100 base pair reads, which are publicly accessible in the NCBI SRA repository. DNA sequences are available under the accession numbers SAMN05791315 (station D1) and SAMN05791317 (station D3), while RNA sequences can be found under SAMN05791321 (station D1) and SAMN05791323 (station D3).
 
-Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project are called "SRR4342129" corresponding to biosample "SAMN05791315" provided at NCBI (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" corresponding to biosample ""SAMN05791317" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
+Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The first DNA sample "SRR4342129" correspond to "SAMN05791315" (oxic site, with a DO concentration of 4.12 mg·liter⁻¹), available  NCBI, and the second DNA sample "SRR4342133" refer to "SAMN05791317" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹). To perform an expression analysis, RNA samples were also collected, "SRR4342137" for location D1 and "SRR4342139" for location D3.
 
 
 ## **Type of data**
