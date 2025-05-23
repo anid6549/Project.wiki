@@ -173,6 +173,75 @@ However, other bins such as bin 21 had a completeness of about 97 % while having
 ## Annotation
 Gene annotation was then performed to determine metabolic pathways using Prokka, which identifies and annotates genes from the assembled genomes. This step predicts for instance coding sequences (CDSs), transfer RNAs (tRNA) and ribosomal RNAs (rRNA). The output resulted in GFF files for each bin, which contained detailed information about gene positions and functions, as well as the corresponding FASTA files.  
 
+
+Table X: Summary of annotation results using Prokka for all bins for location D1.
+
+| Bin    |   Contigs |    Bases |   CDS |   rRNA |   tRNA |   tmRNA |
+|:-------|----------:|---------:|------:|-------:|-------:|--------:|
+| bin.1  |       617 |  2947891 |  2246 |      1 |     13 |       1 |
+| bin.10 |       177 |  1387460 |  1250 |      1 |     24 |       1 |
+| bin.11 |       325 |  1616839 |  1971 |      1 |     16 |       0 |
+| bin.12 |       678 |  3155907 |  3207 |      0 |     23 |       1 |
+| bin.13 |       566 |  2700377 |  2468 |      0 |     33 |       0 |
+| bin.14 |       234 |   832997 |   831 |      0 |      8 |       0 |
+| bin.15 |       641 |  2464245 |  2517 |      0 |     10 |       0 |
+| bin.16 |       624 |  2810267 |  2182 |      0 |     18 |       0 |
+| bin.17 |       997 |  5477957 |  4466 |      0 |     31 |       0 |
+| bin.18 |      3688 | 15994122 | 15741 |      2 |    235 |       7 |
+| bin.19 |       287 |  1763865 |  1728 |      0 |     33 |       1 |
+| bin.2  |        70 |  1393263 |  1168 |      1 |     40 |       0 |
+| bin.20 |       201 |  1770332 |  1716 |      0 |     29 |       0 |
+| bin.21 |        59 |   217142 |   208 |      0 |      3 |       0 |
+| bin.22 |        73 |   249374 |   230 |      0 |      1 |       0 |
+| bin.23 |       437 |  2239916 |  2120 |      0 |     16 |       1 |
+| bin.24 |       388 |  1713632 |  1339 |      0 |     16 |       0 |
+| bin.3  |       176 |  2356063 |  2292 |      1 |     37 |       1 |
+| bin.4  |       523 |  2730579 |  2205 |      0 |     34 |       0 |
+| bin.5  |       194 |   694793 |   601 |      0 |      2 |       0 |
+| bin.6  |       945 |  4532402 |  3855 |      1 |     57 |       0 |
+| bin.7  |       115 |   482266 |   431 |      0 |      6 |       0 |
+| bin.8  |       243 |  1473721 |  1814 |      0 |     29 |       1 |
+| bin.9  |       496 |  2429219 |  2347 |      0 |     42 |       0 |
+
+
+
+Table X: Summary of annotation results using Prokka for all bins for location D3.
+
+| Bin    |   Contigs |   Bases |   CDS |   rRNA |   tRNA |   tmRNA |
+|:-------|----------:|--------:|------:|-------:|-------:|--------:|
+| bin.1  |        43 |  309683 |   311 |      0 |      2 |       1 |
+| bin.10 |       416 | 2134926 |  2050 |      0 |     12 |       1 |
+| bin.11 |       212 | 3044792 |  2800 |      1 |     41 |       0 |
+| bin.12 |       672 | 2845487 |  3379 |      1 |     34 |       0 |
+| bin.13 |       240 | 1007819 |  1135 |      1 |     29 |       0 |
+| bin.14 |       139 |  488667 |   412 |      0 |      3 |       0 |
+| bin.15 |       453 | 1892383 |  1989 |      1 |     16 |       0 |
+| bin.16 |       618 | 2514227 |  2277 |      0 |     19 |       0 |
+| bin.17 |       600 | 4663610 |  4477 |      2 |     41 |       2 |
+| bin.18 |      1634 | 7510386 |  7444 |      1 |    109 |       2 |
+| bin.19 |       399 | 2574395 |  2221 |      2 |     25 |       0 |
+| bin.2  |        21 | 1724274 |  1534 |      1 |     43 |       2 |
+| bin.20 |       318 | 1771755 |  1718 |      0 |     25 |       0 |
+| bin.21 |       396 | 2614129 |  2370 |      1 |     32 |       0 |
+| bin.22 |       546 | 2273643 |  2335 |      0 |     19 |       1 |
+| bin.23 |       183 |  882863 |   918 |      0 |     14 |       0 |
+| bin.24 |       161 | 2888374 |  2629 |      1 |     31 |       1 |
+| bin.25 |        55 | 2549971 |  2473 |      1 |     37 |       1 |
+| bin.26 |       260 | 2720065 |  2714 |      1 |     37 |       0 |
+| bin.27 |        72 | 2632006 |  2277 |      1 |     41 |       1 |
+| bin.28 |      1123 | 5933522 |  5984 |      0 |     55 |       0 |
+| bin.29 |        72 | 1547385 |  1315 |      2 |     43 |       0 |
+| bin.3  |       317 | 1369621 |  1224 |      0 |     19 |       0 |
+| bin.30 |       305 | 1400068 |  1123 |      1 |     18 |       0 |
+| bin.4  |       299 | 3667400 |  2842 |      0 |     47 |       1 |
+| bin.5  |       161 | 1756019 |  1502 |      1 |     34 |       0 |
+| bin.6  |        94 |  983323 |  1053 |      1 |     39 |       0 |
+| bin.7  |       207 | 1035690 |   989 |      0 |      9 |       0 |
+| bin.8  |       263 | 1091968 |  1082 |      1 |     13 |       1 |
+| bin.9  |       276 | 1045195 |  1006 |      0 |      3 |       0 |
+
+
+
 ## Phylogenetics (Taxonomic ID)
 The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_), see table X and X below. 
 
