@@ -1,6 +1,6 @@
 # Project Report
 
-## 0. Introduction
+## 1. Introduction & information
    * All information about the samples and more details regarding material/methods of the original study can be found under "Project Plan", see the section to the right.
    * For details commands, scripts, and additional figures, please see the code section.
    * To allow a direct comparison in the end of the project, both samples were processed independently throughout the entire workflow.
@@ -9,11 +9,11 @@ This project aims to replicate and extend the findings of the study _Metabolic R
 
 Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project are called "SRR4342129" corresponding to biosample "SAMN05791315" provided at NCBI (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" corresponding to biosample ""SAMN05791317" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
 
-## 1. Preprocessing
+## 2. Preprocessing
 
 
-### 1.1 Quality control for DNA & RNA
-Initial quality assessment is essential for ensuring data reliability. FastQC was employed for evaluation of both the DNA and RNA raw sequencing reads before continuing with further analysis. This tool completes several analyses and from the output reports we could identify possible issues on the raw sequencing data, such as sequence duplication levels and per base/sequence GC content. 
+### Quality control of DNA & RNA
+Initial quality assessment is essential for ensuring data reliability. FastQC was employed for evaluation of both the DNA and RNA raw sequencing reads before continuing with further analysis. FastQC produces a detailed report of sequence quality metrics, including per-base sequence quality, sequence duplication levels, GC content, and adapter contamination. High-quality reads that have minimal contamination and low duplication is essential for accurate genome assembly and annotation. 
 
 DNA Reads: FastQC analysis of DNA reads from stations D1 and D3 showed an indication of high-quality sequences with minimal adapter contamination and 
 
@@ -31,10 +31,10 @@ Figure 2: Illustration of FastQC "Quality per-base scores" for all untrimmed RNA
 
 Figure 2 above shows the results for the RNA untrimmed raw sequencing data, illustrating that the untrimmed RNA reads revealed low quality scores at the end of the sequences. Furthermore, the FastQC report detected adapter contamination and a high level of duplicated reads. Despite these metrics, the amount of ambiguous bases (N-content) was minimal. Overall, the data quality was insufficient for direct use and trimming the reads was essential before continuing with further analysis.
 
-### 1.2 Read trimming
+### Read Trimming
 The raw data of this project consisted of untrimmed RNA as well as trimmed DNA. To enhance the quality of RNA reads, read trimming was done by using Trimmomatic. This step removed low-quality bases and adapter sequences which resulted in a higher the accuracy of the alignment. 
 
-### 1.3. Quality control after trimming
+### Quality Control After Trimming
 Post-trimming, another quality control was performed for the trimmed RNA raw data using FastQC. This was done to confirm the enhancement in read quality after trimming. 
 
 As can be seen in Figure 3 below, the trimming process was successful with consistent high per-base scores since the low-quality bases and adapter sequences were removed. For comparison, see Figure 2 above. More specifically, the adapter content ranged from between 35-20 % for the untrimmed RNA, while for the trimmed RNA reads no adapter contamination >0.1 % could be found. In addition, the N-content were still minimal and the number of duplicated sequences decreased. Now, having high-quality cleaned RNA and DNA raw sequencing reads, the next step in the pipeline could be started.
@@ -45,13 +45,13 @@ As can be seen in Figure 3 below, the trimming process was successful with consi
 Figure 3: Figure 2: Illustration of FastQC "Quality per-base scores" for all trimmed RNA reads, including forward as well as reverse for both sites.
 
 
-## 2. Metagenome assembly
-High-quality DNA reads from the preprocessing step (see above) were assembled into longer contiguous sequences (contigs) using MEGAHIT, a de novo assembler used for metagenomic data. The assembler was run with the following settings: k-mer sizes ranging from 21 to 81, stepping by 20 (--k-min 21 --k-max 81 --k-step 20). Since the DNA reads were mostly 101 base pairs long, a minimum k-mer of 21 was chosen to maintain sensitivity, especially for detecting species present in low amounts. The maximum k-mer size of 81 was selected to enhance the total accuracy of the assembly and also handle repetitive sequences better. Using steps of 20 means MEGAHIT tries k-mers of 21, 41, 61, and 81. This way, it finds a good balance between accuracy and how much computer power is needed. Smaller steps would be more precise but take much longer to run.
+## 3. Metagenome Assembly
+High-quality short sequencing DNA reads from the preprocessing step (see above) were assembled into longer contiguous sequences (contigs) using MEGAHIT, a de novo assembler used for metagenomic data. The assembler was run with the following settings: k-mer sizes ranging from 21 to 81, stepping by 20 (--k-min 21 --k-max 81 --k-step 20). Using several k-mer sizes in MEGAHIT helps balance between sensitivity (detecting rare sequences) and specificity (reducing misassemblies). Since the DNA reads were mostly 101 base pairs long, a minimum k-mer of 21 was chosen to maintain sensitivity, especially for detecting species present in low amounts. The maximum k-mer size of 81 was selected to enhance the total accuracy of the assembly and also to handle repetitive sequences better. Using steps of 20 means MEGAHIT tries k-mers of 21, 41, 61, and 81. By doing this, it can find a good balance between accuracy and how much computer power is needed. Smaller steps would mean more precision, however it will take much longer time to run.
 
 This step goal reconstructed longer genomic sequences from short-reads (from Illumina), thus facilitating the finding of microbial genomes in the samples. This metagenome assembly with Megahit generates a file (final.contigs.fa) as the main result, consisting of all the assembled contigs in FASTA format. 
 
 
-## Quality control of assembly
+## 4. Quality Control of Assembly
 After the metagenome assembly, a quality check was performed using QUAST (Quality Assessment Tool for Genome Assemblies). The output html report of QUAST will provide quality metrics for each sample, see Table 1 and 2 below. 
 
 The most relevant metrics provided were the total number of contigs, indicating how fragmented the assembly is where a higher number usually means more fragmentation. Moreover, the number of contigs that are at least 1000 base pairs long were given, filtering out tiny, irrelevant contigs. In addition, a metric providing the total length (>= 1000 bp), showing the combined length of all contigs with at least 1000 base pairs and thus will represent the usuable part of the assemble. 
@@ -92,10 +92,10 @@ As can be seen in Table 1 and 2 above, the metric N50 provides a low value and L
 Moreover, the high L50 value shows that 41 212 contigs (for location D1) is essential for covering 50 % of the genome, meaning the sample is highly fragmented. Common causes of the low N50 and high L50 usually is xx. This could possibly have affected xx, leading to a great impact later in the pipeline.
 
 
-## Binning
+## 5. Binning
 Metagenome assembly results in thousands of contigs (fragmented DNA sequences), however these are not assigned to any organism yet. With binning, the assembled contigs is grouped into bins using MetaBAT (version 2.12.1), where each bin represents an individual genome. The output of binning results in metagenome-assembled genomes (MAGs).
 
-## Quality control of bins
+## 6. Quality Control of Bins
 After the binning step, a quality assessment was performed using CheckM. This will verify the quality of the bins by estimating completeness and contamination for each bin. The metric completeness (%) indicates how much of the genome is recovered, evaluated based on the presence of marker genes and contamination (%) reflects the extent of unwanted DNA from other organisms or strains that exists in the bin.
 
 Table 3: Metrics for CheckM quality control for location D1.
@@ -170,7 +170,7 @@ However, other bins such as bin 21 had a completeness of about 97 % while having
 
 
 
-## Annotation
+## 7. Annotation
 Gene annotation was then performed to determine metabolic pathways using Prokka, which identifies and annotates genes from the assembled genomes. This step predicts for instance coding sequences (CDSs), transfer RNAs (tRNA) and ribosomal RNAs (rRNA). The output resulted in GFF files for each bin, which contained detailed information about gene positions and functions, as well as the corresponding FASTA files.  
 
 
@@ -242,7 +242,7 @@ Table 6: Summary of annotation results using Prokka for all bins for location D3
 
 
 
-## Phylogenetics (Taxonomic ID)
+## 8. Phylogenetics (Taxonomic ID)
 To determine the taxonomic identity of the assembled genome bins GTDB-Tk was used, a tool designed to classifiy genomes based on the Genome Taxonomy Database (GTDB). GTDB-Tk works by identifying a set of conserved marker genes for each genome bin. These genes are then aligned and combined to place each bin into a reference phylogenetic tree built from thousands of known genomes. Once positioned in the tree, each bin is then compared to nearby genomes using the following two metrics:
    * Average Nucleotide Identity (ANI): This metric measures the percentage of shared DNA sequence between the bin and its closest known genome, where a ≥95-96% ANI score in general indicates that the two genomes is associated with the same species. 
    * Alignment Fraction (AF): The alignment fraction a number referring to how much of the genome aligns to the reference.
@@ -309,10 +309,10 @@ Table 8: Taxonomic placement for each bin for location D3
 
 
 
-## RNA Mapping
+## 9. RNA Mapping
 In this step, RNA sequencing reads were aligned to the assembled DNA contigs using BWA (version 0.7.17). The goal was to identify which parts of the assembled genome are being transcribed by mapping the RNA reads back to it. By doing this, it will reveal which genes where expressed and to what extent, which is essential for analyzing gene expression in next step (see below). The result of this mapping step is a set of BAM-files, one for each genome bin, containing the aligned RNA reads. All bins from the binning step above was used for the analysis.
 
-## Expression Analysis
+## 10. Expression Analysis
 The final step of this project was to perform an activity analysis of the different bins to quantify gene expression levels between the two environmental locations. This was done with HTSeq which uses the aligned RNA reads (with BAM format) from mapping step as well as gene annotation files (GFF files). HTseq then counts the number of reads mapped to each specific gene, for every bin and the two different sites. The output from this step will result in count tables in form of txt-files for each bin, showing the gene-ID and the count number. For illustration, a Python script was created with the aim to plot the 10 genes with highest count value for all bins, and for each sample. This resulted in the following plots below:
 
 ![SRR4342137_top10_genes_by_bin](https://github.com/user-attachments/assets/bb76e36e-efd2-4e09-b073-873c5c3a339e)
@@ -329,7 +329,7 @@ In addition, the analysis also provided information such as "_not_aligned" (show
 
 Moreover, based on this analysis a comparison between the two environmental sites (oxic location D1 and hypoxic location D3) could be done to investigate their differences.
 
-## Results & Discussion
+## 11. Results & Discussion
 
 ### Genome Quality & Assembly
 The quality control steps performed using CheckM (see Table 3 and 4 above) demonstrated that many bins from both samples, SRR4342129 (D1) and SRR4342133 (D3) had high completeness values (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. However, some bins had higher contamination levels, which suggests that parts of the genome may come from different organisms. 
@@ -353,7 +353,7 @@ The HTSeq count data revealed clear differences in the expression profiles acros
 
 The top 10 most expressed genes were largely unique to each sample. Notably, D3 expressed higher expression counts across several bins, which might suggest a greater microbial activity at this site.  
 
-## Conclusion
+## 12. Conclusion
 In this project, we studied the microbial communities from two different environments by assembling and analyzing their DNA and RNA. By doing this we were able to:
    * Reconstruct complete and high-quality microbial genomes.
    * Identify the types of organisms in each sample.
