@@ -176,6 +176,64 @@ Gene annotation was then performed to determine metabolic pathways using Prokka,
 ## Phylogenetics (Taxonomic ID)
 The next step was to assign genomes to taxonomic units and to identify and classify microbial species using GTDB-Tk. This software classifies genomes based on the Genome Taxonomy Database. The output of this step is a taxonomy context for each MAG with the following features; domain (d_), phylum (p_), class (c_), order (o_), family (f_), genus (g_) and species (s_), see table X and X below. 
 
+Table X: Taxonomic placement for each bin for location D1
+
+| Bin    | Domain                | Phylum               | Class                  | Order               | Family                | Genus          | Species                    |
+|:-------|:----------------------|:---------------------|:-----------------------|:--------------------|:----------------------|:---------------|:---------------------------|
+| bin.1  | d__Bacteria           | p__Planctomycetota   | c__Planctomycetia      | o__Pirellulales     | f__Pirellulaceae      | g__UBA721      | s__UBA721 sp002701385      |
+| bin.10 | d__Bacteria           | p__Marinisomatota    | c__Marinisomatia       | o__Marinisomatales  | f__TCS55              | g__TCS55       | s__TCS55 sp001577025       |
+| bin.12 | d__Bacteria           | p__Actinomycetota    | c__Actinomycetes       | o__S36-B12          | f__S36-B12            | g__S36-B12     | s__                        |
+| bin.13 | d__Bacteria           | p__Planctomycetota   | c__Planctomycetia      | o__Pirellulales     | f__UBA1268            | g__UBA1268     | s__UBA1268 sp009922585     |
+| bin.14 | d__Bacteria           | p__Verrucomicrobiota | c__Verrucomicrobiae    | o__Limisphaerales   | f__AAA164-E04         | g__UBA7971     | s__UBA7971 sp002686885     |
+| bin.15 | d__Bacteria           | p__Pseudomonadota    | c__Gammaproteobacteria | o__Arenicellales    | f__UBA868             | g__UBA868      | s__                        |
+| bin.16 | d__Bacteria           | p__Planctomycetota   | c__Planctomycetia      | o__Pirellulales     | f__Pirellulaceae      | g__            | s__                        |
+| bin.17 | d__Bacteria           | p__Planctomycetota   | c__Planctomycetia      | o__Planctomycetales | f__Planctomycetaceae  | g__Fuerstiella | s__Fuerstiella sp913031625 |
+| bin.19 | d__Bacteria           | p__Actinomycetota    | c__Actinomycetes       | o__S36-B12          | f__GCA-2699445        | g__GCA-2699445 | s__                        |
+| bin.20 | d__Bacteria           | p__Actinomycetota    | c__Acidimicrobiia      | o__Acidimicrobiales | f__UBA8592            | g__UBA8592     | s__UBA8592 sp002380145     |
+| bin.22 | d__Bacteria           | p__SAR324            | c__SAR324              | o__SAR324           | f__NAC60-12           | g__UBA1014     | s__UBA1014 sp001469005     |
+| bin.23 | d__Bacteria           | p__Pseudomonadota    | c__Alphaproteobacteria | o__Rhodobacterales  | f__Rhodobacteraceae   | g__CABZJG01    | s__CABZJG01 sp902525995    |
+| bin.24 | d__Bacteria           | p__Planctomycetota   | c__Planctomycetia      | o__Pirellulales     | f__UBA1268            | g__UBA1268     | s__UBA1268 sp002694955     |
+| bin.3  | d__Bacteria           | p__Actinomycetota    | c__Acidimicrobiia      | o__Acidimicrobiales | f__Poriferisodaliceae | g__UBA6944     | s__UBA6944 sp002296525     |
+| bin.4  | d__Bacteria           | p__Planctomycetota   | c__Planctomycetia      | o__Pirellulales     | f__UBA1268            | g__QWPN01      | s__QWPN01 sp027592945      |
+| bin.5  | Unclassified Bacteria |                      |                        |                     |                       |                |                            |
+| bin.8  | d__Bacteria           | p__Cyanobacteriota   | c__Cyanobacteriia      | o__PCC-6307         | f__Cyanobiaceae       | g__RCC307      | s__RCC307 sp000063525      |
+
+
+
+Table X: Taxonomic placement for each bin for location D3
+
+| Bin    | Domain                | Phylum             | Class                  | Order               | Family                | Genus              | Species                      |
+|:-------|:----------------------|:-------------------|:-----------------------|:--------------------|:----------------------|:-------------------|:-----------------------------|
+| bin.1  | Unclassified Bacteria |                    |                        |                     |                       |                    |                              |
+| bin.10 | d__Bacteria           | p__Pseudomonadota  | c__Alphaproteobacteria | o__Rhodobacterales  | f__Rhodobacteraceae   | g__CABZJG01        | s__CABZJG01 sp902525995      |
+| bin.11 | d__Bacteria           | p__Nitrospinota    | c__Nitrospinia         | o__Nitrospinales    | f__VA-1               | g__Nitrohelix      | s__                          |
+| bin.13 | d__Bacteria           | p__Actinomycetota  | c__Thermoleophilia     | o__Miltoncostaeales | f__Miltoncostaeaceae  | g__SYFI01          | s__                          |
+| bin.14 | d__Bacteria           | p__Bacteroidota    | c__Bacteroidia         | o__Flavobacteriales | f__Flavobacteriaceae  | g__Lutibacter      | s__Lutibacter sp030748365    |
+| bin.15 | d__Bacteria           | p__Actinomycetota  | c__Acidimicrobiia      | o__Acidimicrobiales | f__Ilumatobacteraceae | g__Ilumatobacter_A | s__                          |
+| bin.16 | d__Bacteria           | p__Planctomycetota | c__Planctomycetia      | o__Pirellulales     | f__UBA1268            | g__UBA1268         | s__UBA1268 sp009922585       |
+| bin.17 | d__Bacteria           | p__Nitrospinota    | c__Nitrospinia         | o__Nitrospinales    | f__VA-1               | g__UBA8687         | s__UBA8687 sp009873655       |
+| bin.18 | Unclassified Bacteria |                    |                        |                     |                       |                    |                              |
+| bin.19 | d__Bacteria           | p__Bacteroidota    | c__Bacteroidia         | o__NS11-12g         | f__UBA9320            | g__                | s__                          |
+| bin.2  | d__Bacteria           | p__Marinisomatota  | c__Marinisomatia       | o__Marinisomatales  | f__TCS55              | g__UBA2126         | s__                          |
+| bin.20 | d__Bacteria           | p__Actinomycetota  | c__Actinomycetes       | o__S36-B12          | f__GCA-2699445        | g__GCA-2699445     | s__                          |
+| bin.21 | d__Bacteria           | p__Marinisomatota  | c__Marinisomatia       | o__Marinisomatales  | f__TCS55              | g__TCS55           | s__TCS55 sp001577025         |
+| bin.22 | d__Bacteria           | p__Pseudomonadota  | c__Alphaproteobacteria | o__Rhodobacterales  | f__Rhodobacteraceae   | g__JASMHC01        | s__                          |
+| bin.23 | d__Bacteria           | p__Actinomycetota  | c__Actinomycetes       | o__S36-B12          | f__S36-B12            | g__S36-B12         | s__S36-B12 sp010029945       |
+| bin.24 | d__Bacteria           | p__Pseudomonadota  | c__Gammaproteobacteria | o__Woeseiales       | f__Woeseiaceae        | g__SZUA-117        | s__                          |
+| bin.25 | d__Bacteria           | p__Pseudomonadota  | c__Gammaproteobacteria | o__Chromatiales     | f__Sedimenticolaceae  | g__VMDJ01          | s__                          |
+| bin.26 | d__Bacteria           | p__Actinomycetota  | c__Acidimicrobiia      | o__Acidimicrobiales | f__Ilumatobacteraceae | g__Ilumatobacter_A | s__                          |
+| bin.27 | d__Bacteria           | p__Marinisomatota  | c__UBA8477             | o__UBA8477          | f__JABMPR01           | g__JABMPR01        | s__                          |
+| bin.28 | d__Bacteria           | p__Pseudomonadota  | c__Gammaproteobacteria | o__Arenicellales    | f__UBA868             | g__UBA868          | s__UBA868 sp010025385        |
+| bin.3  | d__Bacteria           | p__Chloroflexota   | c__Dehalococcoidia     | o__UBA1151          | f__UBA1328            | g__UBA1328         | s__UBA1328 sp002306815       |
+| bin.4  | d__Bacteria           | p__Planctomycetota | c__Planctomycetia      | o__Pirellulales     | f__UBA1268            | g__QWPN01          | s__QWPN01 sp027592945        |
+| bin.6  | d__Bacteria           | p__Patescibacteria | c__ABY1                | o__SG8-24           | f__GWF2-40-263        | g__JABMNZ01        | s__                          |
+| bin.7  | d__Bacteria           | p__Pseudomonadota  | c__Gammaproteobacteria | o__UBA11654         | f__UBA11654           | g__UBA11654        | s__UBA11654 sp029979325      |
+| bin.8  | d__Bacteria           | p__Actinomycetota  | c__Acidimicrobiia      | o__Acidimicrobiales | f__UBA8592            | g__UBA8592         | s__UBA8592 sp002380145       |
+| bin.9  | d__Bacteria           | p__SAR324          | c__SAR324              | o__SAR324           | f__NAC60-12           | g__JCVI-SCAAA005   | s__JCVI-SCAAA005 sp913056375 |
+
+
+
+
 Moreover, the metrics "ANI" (Average Nucleotide Identity) and "alignment fraction" was provided. ANI calculates the genetic similarity between two microbial genomes, where a ≥95-96% ANI score in general indicates that the two genomes is associated with the same species. The alignment fraction a number referring to how much of the genome aligns to the reference.
 
 ## RNA Mapping
