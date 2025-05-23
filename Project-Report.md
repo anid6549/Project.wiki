@@ -93,7 +93,9 @@ Moreover, the high L50 value shows that 41 212 contigs (for location D1) are nee
 
 
 ## 5. Binning
-Metagenome assembly results in thousands of contigs (fragmented DNA sequences), however these are not assigned to any organism yet. With binning, the assembled contigs is grouped into bins using MetaBAT (version 2.12.1), where each bin represents an individual genome. The output of binning results in metagenome-assembled genomes (MAGs).
+After metagenome assembly, the output typically consists in thousands of contigs (short fragmented DNA sequences) that are not yet linked to any organism. With binning, the assembled contigs are grouped into bins using MetaBAT (v2.12.1), where each bin ideally represents a single microbial genome. However, before starting the binning step and running MetaBAT, a depth file is generated using jgi_summarize_bam_contig_depths. This file contains coverage information derived from the BAM files produced during read mapping.  MetaBAT (Metagenome Binning with Abundance and Tetranucleotide frequencies) is a tool that uses a combination of composition (tetranucleotide frequencies) and coverage (depth of sequencing reads mapped to each contig), making it easier to more accurately group contigs into bins.
+
+The final output from MetaBAT is a set of metagenome-assembled genomes (MAGs). Each MAG is represented as a collection of contigs that are predicted to belong to the same microbial genome. 
 
 ## 6. Quality Control of Bins
 After the binning step, a quality assessment was performed using CheckM. This will verify the quality of the bins by estimating completeness and contamination for each bin. The metric completeness (%) indicates how much of the genome is recovered, evaluated based on the presence of marker genes and contamination (%) reflects the extent of unwanted DNA from other organisms or strains that exists in the bin.
