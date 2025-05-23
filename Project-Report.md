@@ -2,12 +2,12 @@
 
 ## 1. Introduction & information
    * All information about the samples and more details regarding material/methods of the original study can be found under "Project Plan", see the section to the right.
-   * For details commands, scripts, and additional figures, please see the code section.
+   * For details about commands, scripts, and additional figures, please see the code section.
    * To allow a direct comparison in the end of the project, both samples were processed independently throughout the entire workflow.
 
-This project aims to replicate and extend the findings of the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. By analyzing DNA as well as RNA raw sequencing data the study could provide insights into the genes present and active in the microbial communities. 
+This project aims to replicate and extend the findings of the study _Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”_ conducted by Thrash et al. (2017). The original study utilized metagenomic and metatranscriptomic analyses to determine the metabolic functions of uncultivated bacterioplankton in hypoxic regions in the Northern Gulf of Mexico. This was done by using metagenomic sequencing data, obtained from "dead zones", areas that have seasonal or persistent low dissolved oxygen (DO) levels (known as hypoxic regions). Hypoxia is defined as DO concentration below 2.0 mg·liter⁻¹ or 62.5 µmol·kg⁻¹. 
 
-Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. The two environmental sites used for this project are called "SRR4342129" corresponding to biosample "SAMN05791315" provided at NCBI (oxic site, with a DO level of 4.12 mg·liter⁻¹) and "SRR4342133" corresponding to biosample ""SAMN05791317" (hypoxic site, with a DO level of 0.4 mg·liter⁻¹).
+By analyzing DNA as well as RNA raw sequencing data the study could provide insights into the genes present and active in the microbial communities. Furthermore, the samples correspond to the different oxygen conditions to assess microbial adaptation. DNA sequences are available under the accession numbers SAMN05791315 (station D1) and SAMN05791317 (station D3), while RNA sequences can be found under SAMN05791321 (station D1) and SAMN05791323 (station D3), avaiblable at NCBI. The two environmental sites used for this project are location D1 (oxic site, with a DO concentration of 4.12 mg·liter⁻¹) and location D3 (hypoxic site, with a DO concentration of 0.4 mg·liter⁻¹).
 
 ## 2. Preprocessing
 
@@ -15,7 +15,7 @@ Furthermore, the samples correspond to the different oxygen conditions to assess
 ### Quality control of DNA & RNA
 Initial quality assessment is essential for ensuring data reliability. FastQC was employed for evaluation of both the DNA and RNA raw sequencing reads before continuing with further analysis. FastQC produces a detailed report of sequence quality metrics, including per-base sequence quality, sequence duplication levels, GC content, and adapter contamination. High-quality reads that have minimal contamination and low duplication is essential for accurate genome assembly and annotation. 
 
-DNA Reads: FastQC analysis of DNA reads from stations D1 and D3 showed an indication of high-quality sequences with minimal adapter contamination and 
+DNA Reads: FastQC analysis of DNA reads from stations D1 and D3 showed an indication of high-quality sequences with minimal adapter contamination and.
 
 In Figure 1 below, the overall quality of the DNA raw sequencing reads are illustrated. The plot shows the quality scores across all bases in the reads, where higher scores indicate better quality. The example for FastQC below displays that most bases have high-quality scores throughout the length of the reads, confirming that the raw sequencing data has a good quality and is suitable for further analysis.
 
