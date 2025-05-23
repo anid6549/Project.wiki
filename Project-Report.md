@@ -177,8 +177,11 @@ However, other bins such as bin 21 had a completeness of about 97 % while having
 
 
 ## 7. Annotation
-Gene annotation was then performed to determine metabolic pathways using Prokka, which identifies and annotates genes from the assembled genomes. This step predicts for instance coding sequences (CDSs), transfer RNAs (tRNA) and ribosomal RNAs (rRNA). The output resulted in GFF files for each bin, which contained detailed information about gene positions and functions, as well as the corresponding FASTA files.  
+Gene annotation was then performed to determine metabolic pathways using Prokka, which identifies and annotates genes from the assembled genomes. This step predicts for instance coding sequences (CDSs), transfer RNAs (tRNA) and ribosomal RNAs (rRNA). The number and distribution of these features were quantified for each bin and are represented in Table 5 and 6 below, corresponding to samples from location D1 and D3, respectively. The output resulted in GFF files for each bin, which contained detailed information about gene positions and functions, as well as the corresponding FASTA files.  
 
+Most bins contained a large number of CDSs. The tRNAs were also consistent with expected values, indicating relatively complete annotations. However, rRNAs and tmRNAs were detected less frequently, due to incomplete or fragmented assemblies. Moreover, comparing bins between the two sampling locations it showed that bins from location D3 had a higher number of CDSs and that larger genome sized than those from D1, meaning that these bins might have more complete or gene-rich genomes. However, following quality control of the bins, bins exhibiting low completeness or high contamination or both should have been excluded. Thus, only high-quality bins should have been used for further analysis, as this selection directly influences the accuracy and reliability of the project results.
+
+The summary tables below show the number of contigs, bases and coding sequences (CDS) as well as rRNA, tRNA, tmRNA content for each bin. As could be seen in Table 5 and 6 below, the annotations indicate that both samples have a diverse set of functional genes. More specifically, the bins for location D3 tend to have a little higher GC content.
 
 Table 5: Summary of annotation results using Prokka for all bins for location D1.
 
@@ -337,6 +340,8 @@ Figure 5: Plot illustrating 10 genes with highest count value for all bins for l
 Similar to Figure 4 above, the plot in Figure 5 shows the top 10 most expressed genes in the SRR4342139 sample from location D3. 
 
 ## 11. Results & Discussion
+Note, some results might already have been discussed in the methods above.
+
 
 ### Genome Quality & Assembly
 The quality control steps performed using CheckM (see Table 3 and 4 above) demonstrated that many bins from both samples, SRR4342129 (D1) and SRR4342133 (D3) had high completeness values (average 70-85 %), but with varying contamination values. Notably, several bins exhibited high completeness (>90%) and low contamination (<5%), indicating reliable genome reconstructions. However, some bins had higher contamination levels, which suggests that parts of the genome may come from different organisms. 
@@ -345,10 +350,6 @@ The quality control steps performed using CheckM (see Table 3 and 4 above) demon
 ### Annotation
 Annotation of genome bins with Prokka allowed detailed insight into the gene content (Tables 5 and 6), such as what kind of gene each bin had. Both samples had similar types of genes, including coding sequences (CDS), rRNA, and tRNA genes. However, bins from D3 had a slightly higher number of genes on average. This could mean that microbes in D3 are more flexible or do more things. In addition, the functions found in the genomes match the taxonomic classifications, thus giving an idea of what kinds of biological processes are occuring in each sample.
 
-
-The summary tables below show the number of coding sequences (CDS), rRNA, tRNA, tmRNA, and GC content for each bin. 
-
-As could be seen in the tables above, the annotations indicate that both samples have a diverse set of functional genes. More specifically, the bins for location D3 tend to have a little higher GC content.
 
 ### Taxonomic Classification
 Using GTDB-Tk the genomes were classified to see what organisms they belonged to. Bins from D1 mostly came from the groups Euryarchaeota and Proteobacteria, while D3 had more Thaumarchaeota and Bacteroidota (see Tables 7 and 8 above). This indicates that the microbial communities in D1 and D3 are different, probably because the environments they were taken from are also different.
