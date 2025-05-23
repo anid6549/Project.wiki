@@ -98,7 +98,11 @@ After metagenome assembly, the output typically consists in thousands of contigs
 The final output from MetaBAT is a set of metagenome-assembled genomes (MAGs). Each MAG is represented as a collection of contigs that are predicted to belong to the same microbial genome. 
 
 ## 6. Quality Control of Bins
-After the binning step, a quality assessment was performed using CheckM. This will verify the quality of the bins by estimating completeness and contamination for each bin. The metric completeness (%) indicates how much of the genome is recovered, evaluated based on the presence of marker genes and contamination (%) reflects the extent of unwanted DNA from other organisms or strains that exists in the bin.
+After the binning step, it is important to assess the quality of the resulting metagenome-assembled genomes (MAGs) to ensure reliability for the proceeding steps. Quality control of the bins was performed using CheckM, a tool that evaluates genome completeness and contamination for each bin. Completeness (%) indicates how complete the reconstructed genome is, evaluated based on the presence of marker genes. High completeness suggests that most of the genome have been successfully recovered, which is essential for performing for example taxonomic classification later on. Contamination (%) estimates the proportion of genes in the bin that likely originate from other organisms. Low contamination is crucial for ensuring that the genome bins represent single and distinct organisms without mixing from other species.
+
+Tables 3 and 4 bewlow give a summary of the completeness and contamination scores for bins from the two samples. The results indicate that a majority of the bins meet the quality criteria, although some bins showed elevated contamination or lower completeness.
+
+ 
 
 Table 3: Metrics for CheckM quality control for location D1.
 
